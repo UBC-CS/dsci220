@@ -231,25 +231,17 @@ Where have we seen this before?
 > The pigeonhole principle (Monday), restated as a fact about functions: the pigeons are $X$, the boxes are $Y$, and $f$ puts each pigeon in a box.
 :::
 
-## From algebra to models {.smaller}
+## From algebra to models
 
-Algebra view:
+In algebra, $f(x) = 2x + 3$ takes a number to a number.
 
-- Function example: $f(x) = 2x + 3$
-- Domain: real numbers $x$
-- Codomain: real numbers $y$
-- You plug in an $x$, get a $y$.
+\ 
 
-Data science view:
+In data science, a model takes a **feature vector** to a label (spam or not), a number (a price), a probability, or a word.
 
-- **Inputs** are often **feature vectors** (multiple values).
-- **Outputs** can be:
-  - a class label (spam / not spam),
-  - a number (predicted price),
-  - a probability,
-  - a word, ...
+\ 
 
-It’s still a function: inputs to outputs.
+It's still a function.
 
 ## Simple ML-style function {.smaller}
 
