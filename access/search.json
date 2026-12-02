@@ -157,303 +157,177 @@
   {
     "objectID": "slides/lecture-33_slides.html#announcements",
     "href": "slides/lecture-33_slides.html#announcements",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Announcements",
     "text": "Announcements"
   },
   {
     "objectID": "slides/lecture-33_slides.html#counting-with-a-dfa",
     "href": "slides/lecture-33_slides.html#counting-with-a-dfa",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Counting with a DFA",
     "text": "Counting with a DFA\nLet \\(L = \\{\\,0^n1^n : n \\geq 0\\,\\} = \\{\\varepsilon,\\ 01,\\ 0011,\\ 000111,\\ \\ldots\\}\\).\nA friend says they have built a DFA for \\(L\\) with 5 states. Without looking at it, show that their DFA gets some string wrong.\n\nFeed the DFA each of \\(\\varepsilon,\\ 0,\\ 00,\\ 000,\\ 0000,\\ 00000\\). What must be true of two of them?\nUse those two prefixes to build a string the DFA gets wrong.\nWould 100 states help?\n\n\n\nNotes:\n1. Six prefixes, five states: by the pigeonhole principle, two prefixes \\(0^i\\) and \\(0^j\\) with \\(i &lt; j\\) leave the DFA in the same state.\n2. Append \\(1^i\\) to both. \\(0^i1^i\\) is in \\(L\\) and \\(0^j1^i\\) is not, but the DFA is in the same state after both prefixes and then reads the same 1s, so it ends in the same state: it accepts both or rejects both. Either way it is wrong about one of them.\n3. No: with \\(k\\) states, use the \\(k + 1\\) prefixes \\(0^0, \\ldots, 0^k\\)."
   },
   {
     "objectID": "slides/lecture-33_slides.html#two-prefixes-one-state",
     "href": "slides/lecture-33_slides.html#two-prefixes-one-state",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Two Prefixes, One State",
     "text": "Two Prefixes, One State\nA DFA with \\(k\\) states reads the \\(k + 1\\) prefixes \\(0^0, 0^1, \\ldots, 0^k\\). By the pigeonhole principle, two of them, \\(0^i\\) and \\(0^j\\) with \\(i &lt; j\\), leave it in the same state.\n \nNow feed both of them \\(1^i\\):\n\n\n\nString\nIn \\(L\\)?\nFinal state\n\n\n\n\n\\(0^i1^i\\)\nyes\nthe same state for both,\n\n\n\\(0^j1^i\\)\nno\nso the same answer\n\n\n\n \nThe DFA gives both strings the same answer, so it is wrong about one of them. Since \\(k\\) was any number, no DFA recognizes \\(L\\).\n\n\nNotes:\nThe key fact: once two strings leave a DFA in the same state, the DFA can never tell them apart again, whatever comes next.\nReading \\(0^k\\) visits \\(k + 1\\) states, so some state repeats: there is a loop of 0s. Going round it once more adds 0s without the DFA noticing. That is the “pumping” in the pumping lemma."
   },
   {
     "objectID": "slides/lecture-33_slides.html#pumping-lemma-lite-1",
     "href": "slides/lecture-33_slides.html#pumping-lemma-lite-1",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Pumping Lemma Lite",
     "text": "Pumping Lemma Lite\nA DFA with \\(k\\) states can only remember \\(k\\) different things about what it has read.\n \nTo show a language is not regular: find infinitely many prefixes, every pair of which needs a different future.\nFor any two of them, \\(x\\) and \\(y\\), there is a suffix \\(z\\) with exactly one of \\(xz\\), \\(yz\\) in the language.\n \nThen however many states a DFA has, two of these prefixes share a state, and the DFA is wrong about \\(xz\\) or \\(yz\\).\nFor \\(0^n1^n\\) the prefixes are \\(0^0, 0^1, 0^2, \\ldots\\), and for \\(0^i\\) and \\(0^j\\) the suffix is \\(1^i\\).\n\n\nNotes:\nThis is the idea behind the pumping lemma (and the Myhill–Nerode theorem) without the quantifiers.\nRegular languages need only finite memory; \\(0^n1^n\\) needs to count without bound. A grammar (\\(S \\to 0S1 \\mid \\varepsilon\\)) can do it, which is why context-free languages are a bigger class."
   },
   {
     "objectID": "slides/lecture-33_slides.html#regular-or-not",
     "href": "slides/lecture-33_slides.html#regular-or-not",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Regular or Not?",
     "text": "Regular or Not?\nWhich of these languages are regular? For the ones that aren’t, which prefixes need different futures?\n\nBinary strings with no \\(11\\).\nBalanced brackets using ( ), [ ] and { } (Tutorial 9).\n\\(\\{\\,a^n b^{2n} : n \\geq 0\\,\\}\\).\nBinary strings with an even number of 0s.\n\n\n\nNotes:\n1. Regular: the 3-state DFA from HW5.\n2. Not regular: the prefixes \\((, ((, (((, \\ldots\\); for \\((^i\\) and \\((^j\\) the suffix \\()^i\\) works.\n3. Not regular: prefixes \\(a^0, a^1, a^2, \\ldots\\); for \\(a^i\\) and \\(a^j\\) the suffix \\(b^{2i}\\) works.\n4. Regular: two states, even and odd."
   },
   {
     "objectID": "slides/lecture-33_slides.html#today",
     "href": "slides/lecture-33_slides.html#today",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Today",
     "text": "Today\n\nThink of data as points in a feature space \\(X\\)\nCount how big \\(X\\) gets as we:\n\nadd more features\nincrease feature precision\n\nSee why data are sparse in high dimensions\nConnect this to learning a function \\(f : X \\to Y\\) from data"
   },
   {
     "objectID": "slides/lecture-33_slides.html#quick-recap-functions-and-models",
     "href": "slides/lecture-33_slides.html#quick-recap-functions-and-models",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Quick recap: functions and models",
     "text": "Quick recap: functions and models\nFrom last time:\n\nA model / classifier is a function \\(f : X \\to Y\\)\n\n\\(X\\) = input space / feature space\n\\(Y\\) = labels or outputs\n\nFor finite \\(X\\) and \\(Y\\):\n\nIf \\(|X| = N\\) and \\(|Y| = m\\) then there are \\(m^N\\) functions \\(X \\to Y\\)\n\nExample:\n\n\\(X = \\{0,1\\}^3\\) (3-bit vectors), so \\(|X| = 8\\)\nBinary labels \\(Y = \\{0,1\\}\\): there are \\(2^8 = 256\\) classifiers"
   },
   {
     "objectID": "slides/lecture-33_slides.html#quick-recap-learning-from-data",
     "href": "slides/lecture-33_slides.html#quick-recap-learning-from-data",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Quick recap: learning from data",
     "text": "Quick recap: learning from data\n\nThere is some unknown true function \\(f : X \\to Y\\)\nWe see data: \\[\nD = \\{(x_1, y_1), \\dots, (x_n, y_n)\\}, \\quad y_i = f(x_i)\n\\]\nWe pick a function \\(h\\) (our model) that:\n\nagrees with the data (or mostly agrees)\nwe hope generalizes to new \\(x \\in X\\)\n\n\nToday’s question:\n\nWhat is this space \\(X\\) really like, and why does it cause trouble?"
   },
   {
     "objectID": "slides/lecture-33_slides.html#how-many-images-exist",
     "href": "slides/lecture-33_slides.html#how-many-images-exist",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "How many images exist?",
     "text": "How many images exist?\nConsider black-and-white images:\n\nSize: \\(28 \\times 28\\) pixels\nEach pixel is either 0 (black) or 1 (white)\n\nQuestion:\nIf each pixel can be 0 or 1, how many different images are possible?\n\nThink: how many pixels? how many choices per pixel?\nDiscuss with a neighbor and write your answer as a power of 2."
   },
   {
     "objectID": "slides/lecture-33_slides.html#counting-images",
     "href": "slides/lecture-33_slides.html#counting-images",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Counting images",
     "text": "Counting images\n\nThere are \\(28 \\times 28 = 784\\) pixels\nEach pixel: 2 choices (0 or 1)\n\nSo the number of possible images is:\n\\[\n2^{784}.\n\\]\nWe can estimate:\n\n\\(\\log_{10}(2^{784}) = 784 \\log_{10} 2 \\approx 784 \\cdot 0.301 \\approx 236\\)\nSo about \\(10^{236}\\) possible images"
   },
   {
     "objectID": "slides/lecture-33_slides.html#images-as-feature-vectors",
     "href": "slides/lecture-33_slides.html#images-as-feature-vectors",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Images as feature vectors",
     "text": "Images as feature vectors\nWe can think of each image as a point in a feature space:\n\nFeature space: \\[\nX = \\{0,1\\}^{784}\n\\]\nEach image is a 784-dimensional vector of 0s and 1s\nSize of \\(X\\): \\(|X| = 2^{784}\\)\n\nA digit recognizer is a function:\n\\[\nf : X \\to \\{0,1,\\dots,9\\}\n\\]\nthat assigns a label to each possible image."
   },
   {
     "objectID": "slides/lecture-33_slides.html#data-and-the-domain",
     "href": "slides/lecture-33_slides.html#data-and-the-domain",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Data and the Domain",
     "text": "Data and the Domain\nIn practice:\n\nWe might have tens of thousands or millions of labeled images\nBut the total number of possible images is on the order of \\(10^{236}\\)\n\nSo:\n\nOur training set is a microscopic fraction of the full input space \\(X\\).\n\nYet we want \\(f\\) to behave well on images it has never seen.\nThis is one face of the curse of dimensionality."
   },
   {
     "objectID": "slides/lecture-33_slides.html#binary-feature-vectors",
     "href": "slides/lecture-33_slides.html#binary-feature-vectors",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Binary feature vectors",
     "text": "Binary feature vectors\nNow simplify:\n\nSuppose examples are described by \\(d\\) binary features\n\nEach feature: 0 or 1\n\nThe feature space is: \\[\nX = \\{0,1\\}^d\n\\]\n\nHow big is \\(X\\)?\n\nThere are \\(2\\) choices for each of the \\(d\\) features\nSo: \\[\n|X| = 2^d\n\\]"
   },
   {
     "objectID": "slides/lecture-33_slides.html#features-vs-20-vs-30",
     "href": "slides/lecture-33_slides.html#features-vs-20-vs-30",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "10 features vs 20 vs 30",
     "text": "10 features vs 20 vs 30\nSuppose we have a dataset with \\(n = 10{,}000\\) examples\n(assume they are all distinct points in \\(X\\)).\nFill in this table:\n\n\n\n\n\n\n\n\n\n# features \\(d\\)\n\\(|X| = 2^d\\) (approx)\nCould 10,000 data points cover all of \\(X\\)?\nRough fraction seen \\(n/|X|\\)\n\n\n\n\n10\n\n\n\n\n\n20\n\n\n\n\n\n30"
   },
   {
     "objectID": "slides/lecture-33_slides.html#features-vs-20-vs-30-1",
     "href": "slides/lecture-33_slides.html#features-vs-20-vs-30-1",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "10 features vs 20 vs 30",
     "text": "10 features vs 20 vs 30\nLet’s plug in:\n\n\\(d = 10\\): \\(|X| = 2^{10} = 1{,}024\\)\n\\(d = 20\\): \\(|X| = 2^{20} \\approx 1{,}000{,}000\\)\n\\(d = 30\\): \\(|X| = 2^{30} \\approx 1{,}000{,}000{,}000\\)\n\nWith \\(n = 10{,}000\\) data points:\n\n\n\n\n\n\n\n\n\n# features \\(d\\)\n\\(|X|\\)\nCan 10,000 cover all of \\(X\\)?\nFraction \\(n/|X|\\)\n\n\n\n\n10\n\\(1{,}024\\)\nYes (even many repeats)\n\\(\\approx 10\\)\n\n\n20\n\\(\\approx 10^6\\)\nNo\n\\(\\approx 10^{-2}\\)\n\n\n30\n\\(\\approx 10^9\\)\nDefinitely not\n\\(\\approx 10^{-5}\\)\n\n\n\nAs we add features, \\(|X|\\) explodes, and the fraction of \\(X\\) we see shrinks rapidly."
   },
   {
     "objectID": "slides/lecture-33_slides.html#functions-on-a-huge-x",
     "href": "slides/lecture-33_slides.html#functions-on-a-huge-x",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Functions on a huge \\(X\\)",
     "text": "Functions on a huge \\(X\\)\nRecall:\n\nFor a finite input space \\(X\\) with \\(|X| = N\\) and binary labels: \\[\n\\#\\{f : X \\to \\{0,1\\}\\} = 2^N\n\\]\n\nIf we have labeled data on \\(n\\) distinct inputs:\n\nThe function is fixed on those \\(n\\) points\nFree on the remaining \\(N - n\\) points\nSo the number of functions consistent with the data is: \\[\n2^{N - n}\n\\]\n\nIf \\(N\\) is huge and \\(n \\ll N\\), then \\(N - n \\approx N\\): there are still astronomically many functions that fit the data perfectly."
   },
   {
     "objectID": "slides/lecture-33_slides.html#example-20-binary-features",
     "href": "slides/lecture-33_slides.html#example-20-binary-features",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Example: 20 binary features",
     "text": "Example: 20 binary features\nTake \\(d = 20\\) binary features:\n\nFeature space size: \\[\n|X| = 2^{20} \\approx 1{,}000{,}000\n\\]\nSuppose we have \\(n = 10{,}000\\) labeled examples\n\nThen:\n\n\\(N = 2^{20}\\), \\(N - n \\approx 990{,}000\\)\nNumber of functions \\(X \\to \\{0,1\\}\\) consistent with the data: \\[\n2^{N - n} \\approx 2^{990{,}000}\n\\]\n\nEven after seeing 10,000 examples, there are still wildly many possible functions that agree with all observed labels."
   },
   {
     "objectID": "slides/lecture-33_slides.html#from-discrete-to-continuous-features",
     "href": "slides/lecture-33_slides.html#from-discrete-to-continuous-features",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "From discrete to continuous features",
     "text": "From discrete to continuous features\nNow imagine each feature is a real number in \\([0,1]\\):\n\nFeature space: \\[\nX = [0,1]^d\n\\]\nA model is a function: \\[\nf : [0,1]^d \\to Y\n\\]\n\nWe’d like our data to be dense enough that we can approximate \\(f(x)\\)\neverywhere in \\([0,1]^d\\), not just at the sample points."
   },
   {
     "objectID": "slides/lecture-33_slides.html#a-grid-in-1-dimension",
     "href": "slides/lecture-33_slides.html#a-grid-in-1-dimension",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "A grid in 1 dimension",
     "text": "A grid in 1 dimension\nStart with \\(d=1\\):\n\nInterval \\([0,1]\\)\nWe want a resolution of about \\(0.1\\):\n\nDivide into 10 equal segments\nPlace a grid point in each segment\n\n\nWe need about 10 points to cover \\([0,1]\\) at resolution \\(0.1\\).\n(Each point “represents” nearby values.)"
   },
   {
     "objectID": "slides/lecture-33_slides.html#a-grid-in-2-and-3-dimensions",
     "href": "slides/lecture-33_slides.html#a-grid-in-2-and-3-dimensions",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "A grid in 2 and 3 dimensions",
     "text": "A grid in 2 and 3 dimensions\nNow \\(d=2\\):\n\nSquare \\([0,1]^2\\)\nUse the same spacing \\(0.1\\) in each dimension:\n\n10 grid points along \\(x\\)\n10 grid points along \\(y\\)\nTotal grid points: \\(10 \\times 10 = 100\\)\n\n\n\\(d=3\\):\n\nCube \\([0,1]^3\\)\n10 grid points per dimension → \\(10^3 = 1{,}000\\) total\n\nQuestion:\nWith a partner, extend this pattern to \\(d = 5\\) and \\(d = 10\\):"
   },
   {
     "objectID": "slides/lecture-33_slides.html#a-grid-in-d-dimensions",
     "href": "slides/lecture-33_slides.html#a-grid-in-d-dimensions",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "A grid in \\(d\\) dimensions",
     "text": "A grid in \\(d\\) dimensions\nIn general:\n\nIf we use 10 grid points per dimension (spacing \\(\\approx 0.1\\)),\nThen the total number of grid points is: \\[\n10^d\n\\]\n\nSome values:\n\n\\(d = 2\\): \\(10^2 = 100\\)\n\\(d = 5\\): \\(10^5 = 100{,}000\\)\n\\(d = 10\\): \\(10^{10} = 10{,}000{,}000{,}000\\)\n\nTo “cover” \\([0,1]^d\\) with this resolution, we’d need about \\(10^d\\) samples."
   },
   {
     "objectID": "slides/lecture-33_slides.html#what-can-10000-points-cover",
     "href": "slides/lecture-33_slides.html#what-can-10000-points-cover",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "What can 10,000 points cover?",
     "text": "What can 10,000 points cover?\nSuppose we have \\(n = 10{,}000\\) data points.\nCompare:\n\n\\(d=2\\): need \\(\\approx 100\\) grid points\n\n10,000 &gt;&gt; 100 → many points per cell\n\n\\(d=5\\): need \\(\\approx 100{,}000\\) grid points\n\n10,000 &lt; 100,000 → many empty cells\n\n\\(d=10\\): need \\(\\approx 10^{10}\\) grid points\n\n10,000 is negligible\n\n\nAs dimension \\(d\\) grows, a fixed number of points becomes very sparse in \\([0,1]^d\\)."
   },
   {
     "objectID": "slides/lecture-33_slides.html#curse-of-dimensionality",
     "href": "slides/lecture-33_slides.html#curse-of-dimensionality",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Curse of dimensionality",
     "text": "Curse of dimensionality\nOne way to state it:\n\nTo approximate an arbitrary function \\(f : [0,1]^d \\to Y\\) everywhere with a fixed resolution, the number of required samples grows exponentially with the dimension \\(d\\).\n\nSo:\n\nHigh-dimensional spaces are extremely sparse\nMost of the volume is “far away” from any given data point\nIt is impossible to densely sample the space unless we have an enormous amount of data"
   },
   {
     "objectID": "slides/lecture-33_slides.html#putting-it-together-data-functions-and-generalization",
     "href": "slides/lecture-33_slides.html#putting-it-together-data-functions-and-generalization",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Putting it together: data, functions, and generalization",
     "text": "Putting it together: data, functions, and generalization\nAcross these two lessons:\n\nThe input space \\(X\\) (feature space) can be huge:\n\ndiscrete: \\(|X| = 2^d\\) for \\(d\\) binary features\ncontinuous: \\([0,1]^d\\) needs \\(10^d\\) grid points for modest resolution\n\nA model is a function \\(f : X \\to Y\\)\nEven after observing data on \\(n\\) points:\n\nthere are still many functions that fit the data perfectly\nespecially when \\(|X|\\) is enormous and \\(n \\ll |X|\\)\n\n\nML algorithms cope by:\n\nrestricting to a structured hypothesis class (linear, trees, neural nets, …)\nusing inductive biases (smoothness, simplicity, etc.) so that sparse data can still guide the choice of \\(f\\)"
   },
   {
     "objectID": "slides/lecture-33_slides.html#big-picture",
     "href": "slides/lecture-33_slides.html#big-picture",
-    "title": "Feature Spaces; Hashing",
+    "title": "Pumping Lemma Lite; Feature Spaces",
     "section": "Big picture",
     "text": "Big picture\n\nCounting tells us that:\n\nHigh-dimensional feature spaces explode in size\nOur datasets occupy a tiny fraction of those spaces\n\nFunctions lesson:\n\nHuge number of possible functions \\(f : X \\to Y\\)\nMany functions remain consistent with the same data\n\nCurse-of-dimensionality lesson:\n\nAs dimension grows, data become sparser\nApproximating a function everywhere in \\(X\\) requires exponentially many samples\n\n\nReflection:\n\nIn your own words: why does adding more features make learning a function from data harder, from a counting perspective?"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#lists-vs-dictionaries",
-    "href": "slides/lecture-33_slides.html#lists-vs-dictionaries",
-    "title": "Feature Spaces; Hashing",
-    "section": "Lists vs dictionaries",
-    "text": "Lists vs dictionaries\nSuppose we want to store our friends’ favourite drink orders…\nUse a list of pairs:\n\n\n\n\n\n\nHow do we find Bianca’s order?"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#finding-things-with-a-list",
-    "href": "slides/lecture-33_slides.html#finding-things-with-a-list",
-    "title": "Feature Spaces; Hashing",
-    "section": "Finding things with a list",
-    "text": "Finding things with a list\nIf we store data in a list, to find Bianca’s order we have to search:\n\n\n\n\n\n\n\nDo you like this?\nWhat if the list were very long?\nWhat’s so special about the indices?"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#python-moment",
-    "href": "slides/lecture-33_slides.html#python-moment",
-    "title": "Feature Spaces; Hashing",
-    "section": "Python moment",
-    "text": "Python moment\nPython has an implementation of an Associative Array called a dict."
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#example-key-value-pairs",
-    "href": "slides/lecture-33_slides.html#example-key-value-pairs",
-    "title": "Feature Spaces; Hashing",
-    "section": "Example Key: Value pairs",
-    "text": "Example Key: Value pairs\nWe often want to map one kind of thing (the key) to another kind of thing (the value):\n\n\n\nSong title → artist\n\n\"Anti-Hero\" → \"Taylor Swift\"\n\nCourse code → course title\n\n\"DSCI100\" → \"Intro to DSci\"\n\nEmail address → user ID\n\n\"alex@ubc.ca\" → 1043921\n\nDate → temperature\n\n\"2025-11-27\" → 9.3\n\n\n\n\nFlight → destination\n\n\"AC598\" → SNA\n\nCity name → population\n\n\"Vancouver\" → 662248\n\nWord → number of times it appears\n\n\"hashing\" → 17\n\nuser ID → Email address\n\n1043921 → \"alex@ubc.ca\"\n\n\n\nAll of these are naturally modeled as key–value pairs — exactly what Python dictionaries (and hash tables) are built for."
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#hashing-1",
-    "href": "slides/lecture-33_slides.html#hashing-1",
-    "title": "Feature Spaces; Hashing",
-    "section": "Hashing",
-    "text": "Hashing"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#where-we-are",
-    "href": "slides/lecture-33_slides.html#where-we-are",
-    "title": "Feature Spaces; Hashing",
-    "section": "Where we are",
-    "text": "Where we are\n\nWe’ve been thinking about functions:\n\n\\(f : X \\to Y\\)\n“every \\(x \\in X\\) gets exactly one \\(y \\in Y\\)”\n\nWe saw:\n\nfunctions as sets of input–output pairs,\ncounting functions,\nhuge feature spaces (\\(X\\) can be enormous).\n\n\nToday:\n\nA special and practical kind of function:\n\na hash function.\n\nGoal:\n\nconnect hashing to our function language,\nintroduce injective / surjective via a concrete example"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#arrays-vs-associative-arrays",
-    "href": "slides/lecture-33_slides.html#arrays-vs-associative-arrays",
-    "title": "Feature Spaces; Hashing",
-    "section": "Arrays vs associative arrays",
-    "text": "Arrays vs associative arrays\nA simple array/list:\n\nIndices: \\(0,1,2,\\dots,m-1\\)\nValues: whatever we store there\nAccess: by integer position, A[3]\n\nAn associative array:\n\nKeys: strings, IDs, course codes,\nAccess: by key, T[\"DSCI220\"]\n\nIdea:\n\nUse a function that turns a key into an index.\n\nThat function is called a hash function."
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#recall-functions",
-    "href": "slides/lecture-33_slides.html#recall-functions",
-    "title": "Feature Spaces; Hashing",
-    "section": "Recall: functions",
-    "text": "Recall: functions\nFormal definition:\n\nA function \\(f : X \\to Y\\) assigns to each input \\(x \\in X\\) exactly one output \\(y \\in Y\\).\n\n\n\\(X\\) = domain\n\\(Y\\) = codomain\n\nToday’s special case:\n\n\\(X\\) = set of keys (e.g., strings like \"DSCI220\")\n\\(Y\\) = set of indices \\(\\{0,1,\\dots,m-1\\}\\)\n\nSo a hash function is just:\n\\[\nh : \\text{Keys} \\to \\{0,1,\\dots,m-1\\}.\n\\]"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#example",
-    "href": "slides/lecture-33_slides.html#example",
-    "title": "Feature Spaces; Hashing",
-    "section": "Example",
-    "text": "Example\nLet’s start with a set of keys:\n\n\"MATH101\", \"DSCI220\", \"STAT201\", \"DSCI221\"\n\nAnd an array:\n\n    0 1 2 3\n\nGoal: Define a hash function \\(h\\)"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#observations",
-    "href": "slides/lecture-33_slides.html#observations",
-    "title": "Feature Spaces; Hashing",
-    "section": "Observations",
-    "text": "Observations\n\nMATH101 STAT201 DSCI220 DSCI221     0 1 2 3\n\nNotes:\n\nEvery key has exactly one hash value. Why must this be true?\nNo 2 keys share the same output.\nEvery index is the output from some input.\nWe call this a perfect hash function"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#vocabulary-injective-surjective",
-    "href": "slides/lecture-33_slides.html#vocabulary-injective-surjective",
-    "title": "Feature Spaces; Hashing",
-    "section": "Vocabulary: injective / surjective",
-    "text": "Vocabulary: injective / surjective\nLet \\(f : X \\to Y\\).\n\n\\(f\\) is Injective (one-to-one) if:\n\n\\(x_1 \\ne x_2\\) implies \\(f(x_1) \\ne f(x_2)\\).\nNo two different inputs share the same output.\n\n\\(f\\) is Surjective (onto) if:\n\nFor every \\(y \\in Y\\), there is at least one \\(x \\in X\\) with \\(f(x) = y\\).\nEvery output value is used.\n\n\\(f\\) is Bijective if:\n\nit is both injective and surjective.\nPerfect “pairing” between \\(X\\) and \\(Y\\).\n\n\nOn our 4 course codes and 4 buckets, \\(h\\) is bijective, a perfect hash for that key set."
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#perfect-hash-functions",
-    "href": "slides/lecture-33_slides.html#perfect-hash-functions",
-    "title": "Feature Spaces; Hashing",
-    "section": "Perfect hash functions",
-    "text": "Perfect hash functions\nIf we fix a finite set of keys \\(K\\):\n\nA function \\(h : K \\to \\{0,\\dots,m-1\\}\\) is a perfect hash for \\(K\\) if:\n\n\\(h\\) is injective on \\(K\\) (no two keys collide),\nso each key gets its own bucket.\n\n\nIf also \\(|K| = m\\) and \\(h\\) is surjective, then \\(h\\) is bijective on \\(K\\).\n\nPerfect hash ⇒ no collisions (for that particular key set).\n\nBUT:\n\nIt might be very hand-crafted and fragile.\nIt might stop being perfect as soon as we add more keys."
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#what-if-we-add-more-keys",
-    "href": "slides/lecture-33_slides.html#what-if-we-add-more-keys",
-    "title": "Feature Spaces; Hashing",
-    "section": "What if we add more keys?",
-    "text": "What if we add more keys?\n\nKeys: \"MATH101\", \"DSCI220\", \"STAT201\", \"DSCI221\", \"DSCI100\", \"CPSC330\", \"STAT200\"\nBuckets: \\(\\{0,1,2,3\\}\\) (4 buckets)\nHash: \\(h(\\text{\"*}xyz\\text{\"}) = (x+y+z) \\bmod 4\\)\n\nQuestion:\n\nWe now have 7 keys and still 4 bucket. Can any function from these 7 keys to \\(\\{0,1,2,3\\}\\) be injective?\nWhy or why not?"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#pigeonhole-principle-php",
-    "href": "slides/lecture-33_slides.html#pigeonhole-principle-php",
-    "title": "Feature Spaces; Hashing",
-    "section": "Pigeonhole principle (PHP)",
-    "text": "Pigeonhole principle (PHP)\nFormal version in our language:\n\nIf \\(|X| &gt; |Y|\\), then no function \\(f : X \\to Y\\) can be injective.\n\nApply to hashing:\n\nKeys = pigeons\nBuckets = pigeonholes\n\nIf we have more keys than buckets:\n\n\\[|\\text{Keys}| &gt; m = |\\{0,\\dots,m-1\\}|,\\]\nno hash function \\(h : \\text{Keys} \\to \\{0,\\dots,m-1\\}\\) can be one-to-one on that key set."
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#collisions",
-    "href": "slides/lecture-33_slides.html#collisions",
-    "title": "Feature Spaces; Hashing",
-    "section": "Collisions",
-    "text": "Collisions\nA collision happens when two different keys share the same hash value:\n\\[\nk_1 \\ne k_2, \\quad h(k_1) = h(k_2).\n\\]\nBy the pigeonhole principle:\n\nAs soon as we have more keys than buckets,\ncollisions are guaranteed (for every hash function)."
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#a-rosey-hash-function",
-    "href": "slides/lecture-33_slides.html#a-rosey-hash-function",
-    "title": "Feature Spaces; Hashing",
-    "section": "A Rosey Hash Function",
-    "text": "A Rosey Hash Function\n\n                           20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#from-perfect-to-general-purpose",
-    "href": "slides/lecture-33_slides.html#from-perfect-to-general-purpose",
-    "title": "Feature Spaces; Hashing",
-    "section": "From “perfect” to “general-purpose”",
-    "text": "From “perfect” to “general-purpose”\nWe’ve seen: On a tiny, fixed set of keys, we can sometimes build a perfect hash\nBut for general-purpose hashing:\n\nThe key space is HUGE (all possible strings, IDs, …), so we only ever see a sample of keys in our data.\nFor any fixed hash function (h : {0,,m-1})…\n\n\n                          0 1 … m-1"
-  },
-  {
-    "objectID": "slides/lecture-33_slides.html#collisions-before-the-table-is-full",
-    "href": "slides/lecture-33_slides.html#collisions-before-the-table-is-full",
-    "title": "Feature Spaces; Hashing",
-    "section": "Collisions before the table is full?",
-    "text": "Collisions before the table is full?\nThe pigeonhole principle told us:\n\nIf the number of items actually stored in the table is greater than the number of buckets (m),\nthen some bucket must contain at least 2 items.\n\nSo if we keep inserting more and more items while keeping (m) fixed, collisions are eventually guaranteed.\nTo ponder for next time:\n\nWhen we have fewer than (m) items, will we have collisions?"
   },
   {
     "objectID": "slides/lecture-31_slides.html#announcements",
