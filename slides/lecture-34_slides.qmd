@@ -181,7 +181,7 @@ Recall:
 
 - For a finite input space $X$ with $|X| = N$ and binary labels:
   $$
-  \#\{f : X \to \{0,1\}\} = 2^N
+  |\{f : X \to \{0,1\}\}| = 2^N
   $$
 
 If we have labeled data on $n$ distinct inputs:

@@ -182,7 +182,7 @@ For **each** of the $n$ inputs in $X$:
 Choices are independent, so:
 
 $$
-\#\{f : X \to Y\} = m^n.
+|\{f : X \to Y\}| = m^n.
 $$
 
 Special case: if $Y = \{0,1\}$, then there are $2^n$ different functions $X \to \{0,1\}$.
@@ -303,13 +303,13 @@ How many such classifiers are there?
 We already know:
 
 $$
-\#\{f : X \to \{0,1\}\} = 2^{|X|}.
+|\{f : X \to \{0,1\}\}| = 2^{|X|}.
 $$
 
 Here $|X| = 8$, so:
 
 $$
-\#\text{classifiers} = 2^8 = 256.
+\text{number of classifiers} = 2^8 = 256.
 $$
 
 Even in this tiny universe with 3 binary features, there are 256 different labeling rules.
@@ -392,7 +392,7 @@ $$
 and its size is:
 
 $$
-\#\{f : X \to Y\} = m^N.
+|\{f : X \to Y\}| = m^N.
 $$
 
 For binary labels $Y = \{0,1\}$: $2^N$ possible classifiers.
@@ -406,7 +406,7 @@ In practice, ML algorithms restrict to a much smaller family.
 Example:
 
 - 10 binary features: input space size $|X| = 2^{10} = 1024$.
-- Binary labels: $\#\text{classifiers} = 2^{1024}$.
+- Binary labels: $\text{number of classifiers} = 2^{1024}$.
 
 We don’t need to know the exact number; just that it’s unimaginably large.
 
