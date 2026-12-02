@@ -1,5 +1,5 @@
 ---
-title: "Feature Spaces"
+title: "Functions and Models, continued; Feature Spaces"
 subtitle: "Lecture 34, {{< var course.code >}}, {{< var course.term >}}"
 ---
 
@@ -12,6 +12,277 @@ subtitle: "Lecture 34, {{< var course.code >}}, {{< var course.term >}}"
 .center { text-align:center; }
 .rule { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 </style>
+
+# Functions and Models, continued
+
+## Counting functions {.activity}
+
+Let $X = \{1,2,3\}$, $Y = \{a,b\}$.
+
+How many functions $f : X \to Y$ are there?
+
+
+## Counting functions
+
+Let $|X| = n$, $|Y| = m$.
+
+For **each** of the $n$ inputs in $X$:
+
+- we choose **one** of the $m$ possible outputs in $Y$.
+
+Choices are independent, so:
+
+$$
+|\{f : X \to Y\}| = m^n.
+$$
+
+Special case: if $Y = \{0,1\}$, then there are $2^n$ different functions $X \to \{0,1\}$.
+
+## Quick practice {.activity}
+
+Work with a neighbor:
+
+1. If $|X| = 4$, $|Y| = 3$, how many functions $X \to Y$?  
+2. If $|X| = 10$, $|Y| = \{0,1\}$, how many functions $X \to Y$?
+
+
+## Courses and Rooms {.activity .smaller}
+
+Four courses, MATH101, STAT201, DSCI220 and DSCI221, each get one of four rooms, 0, 1, 2 and 3. So the assignment is a function $f : \text{Courses} \to \text{Rooms}$.
+
+1. Draw an assignment where two courses share a room.
+2. Draw an assignment where every room is used.
+3. Can two courses share a room while every room is still used? Can every course have its own room while some room sits empty?
+4. Now there are five courses and four rooms. What changes?
+
+::: notes
+> **Notes:**  
+> 1. Any $f$ that sends two courses to the same room.  
+> 2. Every room used: with 4 courses and 4 rooms, each room gets exactly one course.  
+> 3. No. With 4 courses and 4 rooms, no shared room means all 4 rooms are used, and all 4 rooms used means no shared room.  
+> 4. Some two courses must share a room, by the pigeonhole principle, whatever $f$ is. Every room can still be used.
+:::
+
+## Injective, Surjective, Bijective {.smaller}
+
+Let $f : X \to Y$.
+
+- $f$ is **injective** (one-to-one) if $x_1 \ne x_2$ implies $f(x_1) \ne f(x_2)$. No two inputs share an output.
+- $f$ is **surjective** (onto) if for every $y \in Y$ there is an $x \in X$ with $f(x) = y$. Every output is used.
+- $f$ is **bijective** if it is both. It pairs up $X$ and $Y$ exactly.
+
+\ 
+
+If $|X| > |Y|$, then **no** function $f : X \to Y$ is injective.
+
+Where have we seen this before?
+
+::: notes
+> **Notes:**  
+> The pigeonhole principle (Monday), restated as a fact about functions: the pigeons are $X$, the boxes are $Y$, and $f$ puts each pigeon in a box.
+:::
+
+## From algebra to models {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+**Algebra view:**
+
+- Function example: $f(x) = 2x + 3$
+- Domain: real numbers $x$
+- Codomain: real numbers $y$
+- You plug in an $x$, get a $y$.
+:::
+::: {.column width="50%"}
+**Data science view:**
+
+- **Inputs** are often **feature vectors** (multiple values).
+- **Outputs** can be:
+  - a class label (spam / not spam),
+  - a number (predicted price),
+  - a probability,
+  - a word, ...
+:::
+::::
+
+\ 
+
+It's still a function: inputs to outputs.
+
+## Simple ML-style function {.smaller}
+
+Example: recommending a drink based on conditions.
+
+- Input: $(\text{temperature}, \text{caffeine preference})$ in $[0,40] \times [0,10]$.
+- Output: $\{\text{hot drink}, \text{iced drink}\}$.
+
+Define a rule:
+
+- If temperature $\ge 20$ **and** caffeine preference $\ge 4$ then "iced drink"
+- Otherwise "hot drink"
+
+This is a function:
+
+$$
+f : [0,40] \times [0,10] \to \{\text{hot drink}, \text{iced drink}\}.
+$$
+
+Each pair of numbers gets exactly one label.
+
+## A discrete feature space
+
+Suppose our feature vectors are length-3 binary:
+
+$$
+X = \{0,1\}^3 = \{(0,0,0), (0,0,1), \dots, (1,1,1)\}.
+$$
+
+There are $|X| = 2^3 = 8$ possible inputs.
+
+Let $Y = \{0,1\}$ (e.g., "no / yes", "up / down", "negative / positive").
+
+A **classifier** here is just a function
+
+$$
+f : X \to \{0,1\}.
+$$
+
+## Counting classifiers {.smaller}
+
+How many such classifiers are there?
+
+We already know:
+
+$$
+|\{f : X \to \{0,1\}\}| = 2^{|X|}.
+$$
+
+Here $|X| = 8$, so:
+
+$$
+\text{number of classifiers} = 2^8 = 256.
+$$
+
+Even in this tiny universe with 3 binary features, there are 256 different labeling rules.
+
+Each one says, for each of the 8 feature vectors, whether the label is 0 or 1.
+
+## Machine Learning as function finding {.smaller}
+
+In ML:
+
+- There is some **unknown true function** $f : X \to Y$.  
+  - For each input $x$, it gives the "correct" output $y$.
+- We do **not** know $f$.
+- We get a **dataset** of examples:
+
+$$
+D = \{(x_1, y_1), \dots, (x_n, y_n)\}
+$$
+
+where each $y_i = f(x_i)$.
+
+- We choose a function $h$ (our model) that we hope is **close** to $f$, based only on those sample pairs.
+
+## A concrete example {.smaller}
+
+A volleyball team's last four matches, with three yes/no features ($X = \{0,1\}^3$) and the result ($Y = \{0,1\}$):
+
+| Home game | Won the first set | Star hitter played | Won the match |
+|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+
+The **true function** $f$ is unknown. We see 4 of the 8 possible inputs.
+
+\ 
+
+**Next match:** away, they win the first set, and the star hitter is out. Do they win?
+
+::: notes
+> **Notes:**  
+> The data can't say. The input $(0,1,0)$ isn't in the table, so a function that fits the data can label it either way. Of the 16 functions that fit the data (next slide), 8 say win and 8 say lose.  
+> The last row is the upset: home, won the first set, star played, and still lost.
+:::
+
+## How many functions fit the data? {.smaller}
+
+Question:
+
+> How many different functions $h : X \to \{0,1\}$ agree with these 4 labeled examples?
+
+- For the 4 **seen** inputs, $h$ is forced to match the given labels.
+- For the other 4 **unseen** inputs, $h$ can choose 0 or 1 freely.
+
+So there are
+
+$$
+2^4 = 16
+$$
+
+different functions that fit the data **perfectly**.
+
+The data does **not** uniquely determine the function, even in this tiny world.
+
+
+## Hypothesis spaces {.smaller}
+
+In general:
+
+- Let input space $X$ be finite of size $|X| = N$.
+- Let label set $Y$ be finite of size $|Y| = m$.
+
+The set of **all possible** classifiers is:
+
+$$
+\{ f : X \to Y \}
+$$
+
+and its size is:
+
+$$
+|\{f : X \to Y\}| = m^N.
+$$
+
+For binary labels $Y = \{0,1\}$: $2^N$ possible classifiers.
+
+This is called the **hypothesis space** if we allow all functions.
+
+In practice, ML algorithms restrict to a much smaller family.
+
+## How big can this get? {.smaller}
+
+Example:
+
+- 10 binary features: input space size $|X| = 2^{10} = 1024$.
+- Binary labels: $\text{number of classifiers} = 2^{1024}$.
+
+We don’t need to know the exact number; just that it’s unimaginably large.
+
+Key point:
+
+> Even for modest feature spaces, the set of all possible labelings (all functions) is enormous.  
+> A learning algorithm can’t search all functions — it explores a tiny, structured subset.
+
+
+## Big picture {.smaller}
+
+Today:
+
+- We treated a function as a **set of input–output pairs** with the "every and exactly one" property.
+- We learned how to **count** functions between finite sets:
+  - $|X| = n, |Y| = m \Rightarrow m^n$ functions.
+- We saw that a **classifier** is just a function from feature vectors to labels.
+- We saw that even tiny input spaces give rise to **huge** spaces of possible functions.
+
+Next time:
+
+- We’ll zoom in on the **input space $X$** itself:
+  - how big it gets as we add more features,
+  - why most of it is empty in our data,
+  - and how that leads to the **curse of dimensionality**.
 
 # Feature Spaces and the Curse of Dimensionality
 
