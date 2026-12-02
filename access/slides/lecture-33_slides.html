@@ -168,6 +168,38 @@
 <h1>Pumping Lemma Lite</h1>
 
 </section>
+<section id="two-kinds-of-languages" class="slide level2 smaller">
+<h2>Two Kinds of Languages</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<svg viewbox="0 0 360 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn diagram: the regular languages sit inside the context-free languages. A question mark sits in the context-free region outside the regular languages.">
+<ellipse cx="180" cy="150" rx="170" ry="140" fill="#3366aa" fill-opacity="0.15" stroke="currentColor" stroke-width="2"></ellipse> <ellipse cx="150" cy="175" rx="95" ry="80" fill="#3366aa" fill-opacity="0.30" stroke="currentColor" stroke-width="2"></ellipse> <text x="180" y="45" text-anchor="middle" font-size="20" fill="currentColor">Context-free</text> <text x="180" y="68" text-anchor="middle" font-size="15" fill="currentColor">(a grammar)</text> <text x="150" y="170" text-anchor="middle" font-size="20" fill="currentColor">Regular</text> <text x="150" y="193" text-anchor="middle" font-size="15" fill="currentColor">(a DFA or a regex)</text> <text x="290" y="170" text-anchor="middle" font-size="40" fill="currentColor">?</text>
+</svg>
+</div><div class="column" style="width:55%;">
+<p><strong>Loose thread:</strong> we’ve met two kinds of languages, <strong>regular</strong> and <strong>context-free</strong>.</p>
+<p>&nbsp;</p>
+<p><strong>To prove a language is context-free:</strong> make a grammar that generates the set of strings.</p>
+<p><strong>To prove a language is regular:</strong> make a DFA or a regular expression that accepts the set of strings.</p>
+<p>&nbsp;</p>
+<p>How do you prove that a context-free language is <strong>not</strong> regular?</p>
+</div></div>
+<aside class="notes">
+<blockquote>
+<p><strong>Notes:</strong><br>
+Every regular language is context-free, so the regular languages sit inside the context-free ones. The question mark is a language like <span class="math inline">\(0^n1^n\)</span> or balanced brackets: a grammar generates it, but no DFA accepts it. The rest of this section is how we prove that.</p>
+</blockquote>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="counting-with-a-dfa" class="slide level2 activity smaller">
 <h2>Counting with a DFA</h2>
 <p>Let <span class="math inline">\(L = \{\,0^n1^n : n \geq 0\,\} = \{\varepsilon,\ 01,\ 0011,\ 000111,\ \ldots\}\)</span>.</p>
@@ -367,313 +399,6 @@ such that <span class="math inline">\((x, y)\)</span> is in the subset <span cla
 <li><span class="math inline">\(\{(1,a), (2,b), (3,b)\}\)</span></li>
 </ol>
 <p><strong>Discuss with a neighbor:</strong> which ones violate “every” or “exactly one”?</p>
-</section>
-<section id="counting-functions" class="slide level2 activity">
-<h2>Counting functions</h2>
-<p>Let <span class="math inline">\(X = \{1,2,3\}\)</span>, <span class="math inline">\(Y = \{a,b\}\)</span>.</p>
-<p>How many functions <span class="math inline">\(f : X \to Y\)</span> are there?</p>
-</section>
-<section id="counting-functions-1" class="slide level2">
-<h2>Counting functions</h2>
-<p>Let <span class="math inline">\(|X| = n\)</span>, <span class="math inline">\(|Y| = m\)</span>.</p>
-<p>For <strong>each</strong> of the <span class="math inline">\(n\)</span> inputs in <span class="math inline">\(X\)</span>:</p>
-<ul>
-<li>we choose <strong>one</strong> of the <span class="math inline">\(m\)</span> possible outputs in <span class="math inline">\(Y\)</span>.</li>
-</ul>
-<p>Choices are independent, so:</p>
-<p><span class="math display">\[
-|\{f : X \to Y\}| = m^n.
-\]</span></p>
-<p>Special case: if <span class="math inline">\(Y = \{0,1\}\)</span>, then there are <span class="math inline">\(2^n\)</span> different functions <span class="math inline">\(X \to \{0,1\}\)</span>.</p>
-</section>
-<section id="quick-practice" class="slide level2 activity">
-<h2>Quick practice</h2>
-<p>Work with a neighbor:</p>
-<ol type="1">
-<li>If <span class="math inline">\(|X| = 4\)</span>, <span class="math inline">\(|Y| = 3\)</span>, how many functions <span class="math inline">\(X \to Y\)</span>?<br>
-</li>
-<li>If <span class="math inline">\(|X| = 10\)</span>, <span class="math inline">\(|Y| = \{0,1\}\)</span>, how many functions <span class="math inline">\(X \to Y\)</span>?</li>
-</ol>
-</section>
-<section id="courses-and-rooms" class="slide level2 activity smaller">
-<h2>Courses and Rooms</h2>
-<p>Four courses, MATH101, STAT201, DSCI220 and DSCI221, each get one of four rooms, 0, 1, 2 and 3. So the assignment is a function <span class="math inline">\(f : \text{Courses} \to \text{Rooms}\)</span>.</p>
-<ol type="1">
-<li>Draw an assignment where two courses share a room.</li>
-<li>Draw an assignment where every room is used.</li>
-<li>Can two courses share a room while every room is still used? Can every course have its own room while some room sits empty?</li>
-<li>Now there are five courses and four rooms. What changes?</li>
-</ol>
-<aside class="notes">
-<blockquote>
-<p><strong>Notes:</strong><br>
-1. Any <span class="math inline">\(f\)</span> that sends two courses to the same room.<br>
-2. Every room used: with 4 courses and 4 rooms, each room gets exactly one course.<br>
-3. No.&nbsp;With 4 courses and 4 rooms, no shared room means all 4 rooms are used, and all 4 rooms used means no shared room.<br>
-4. Some two courses must share a room, by the pigeonhole principle, whatever <span class="math inline">\(f\)</span> is. Every room can still be used.</p>
-</blockquote>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="injective-surjective-bijective" class="slide level2 smaller">
-<h2>Injective, Surjective, Bijective</h2>
-<p>Let <span class="math inline">\(f : X \to Y\)</span>.</p>
-<ul>
-<li><span class="math inline">\(f\)</span> is <strong>injective</strong> (one-to-one) if <span class="math inline">\(x_1 \ne x_2\)</span> implies <span class="math inline">\(f(x_1) \ne f(x_2)\)</span>. No two inputs share an output.</li>
-<li><span class="math inline">\(f\)</span> is <strong>surjective</strong> (onto) if for every <span class="math inline">\(y \in Y\)</span> there is an <span class="math inline">\(x \in X\)</span> with <span class="math inline">\(f(x) = y\)</span>. Every output is used.</li>
-<li><span class="math inline">\(f\)</span> is <strong>bijective</strong> if it is both. It pairs up <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> exactly.</li>
-</ul>
-<p>&nbsp;</p>
-<p>If <span class="math inline">\(|X| &gt; |Y|\)</span>, then <strong>no</strong> function <span class="math inline">\(f : X \to Y\)</span> is injective.</p>
-<p>Where have we seen this before?</p>
-<aside class="notes">
-<blockquote>
-<p><strong>Notes:</strong><br>
-The pigeonhole principle (Monday), restated as a fact about functions: the pigeons are <span class="math inline">\(X\)</span>, the boxes are <span class="math inline">\(Y\)</span>, and <span class="math inline">\(f\)</span> puts each pigeon in a box.</p>
-</blockquote>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="from-algebra-to-models" class="slide level2 smaller">
-<h2>From algebra to models</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><strong>Algebra view:</strong></p>
-<ul>
-<li>Function example: <span class="math inline">\(f(x) = 2x + 3\)</span></li>
-<li>Domain: real numbers <span class="math inline">\(x\)</span></li>
-<li>Codomain: real numbers <span class="math inline">\(y\)</span></li>
-<li>You plug in an <span class="math inline">\(x\)</span>, get a <span class="math inline">\(y\)</span>.</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<p><strong>Data science view:</strong></p>
-<ul>
-<li><strong>Inputs</strong> are often <strong>feature vectors</strong> (multiple values).</li>
-<li><strong>Outputs</strong> can be:
-<ul>
-<li>a class label (spam / not spam),</li>
-<li>a number (predicted price),</li>
-<li>a probability,</li>
-<li>a word, …</li>
-</ul></li>
-</ul>
-</div></div>
-<p>&nbsp;</p>
-<p>It’s still a function: inputs to outputs.</p>
-</section>
-<section id="simple-ml-style-function" class="slide level2 smaller">
-<h2>Simple ML-style function</h2>
-<p>Example: recommending a drink based on conditions.</p>
-<ul>
-<li>Input: <span class="math inline">\((\text{temperature}, \text{caffeine preference})\)</span> in <span class="math inline">\([0,40] \times [0,10]\)</span>.</li>
-<li>Output: <span class="math inline">\(\{\text{hot drink}, \text{iced drink}\}\)</span>.</li>
-</ul>
-<p>Define a rule:</p>
-<ul>
-<li>If temperature <span class="math inline">\(\ge 20\)</span> <strong>and</strong> caffeine preference <span class="math inline">\(\ge 4\)</span> then “iced drink”</li>
-<li>Otherwise “hot drink”</li>
-</ul>
-<p>This is a function:</p>
-<p><span class="math display">\[
-f : [0,40] \times [0,10] \to \{\text{hot drink}, \text{iced drink}\}.
-\]</span></p>
-<p>Each pair of numbers gets exactly one label.</p>
-</section>
-<section id="a-discrete-feature-space" class="slide level2">
-<h2>A discrete feature space</h2>
-<p>Suppose our feature vectors are length-3 binary:</p>
-<p><span class="math display">\[
-X = \{0,1\}^3 = \{(0,0,0), (0,0,1), \dots, (1,1,1)\}.
-\]</span></p>
-<p>There are <span class="math inline">\(|X| = 2^3 = 8\)</span> possible inputs.</p>
-<p>Let <span class="math inline">\(Y = \{0,1\}\)</span> (e.g., “no / yes”, “up / down”, “negative / positive”).</p>
-<p>A <strong>classifier</strong> here is just a function</p>
-<p><span class="math display">\[
-f : X \to \{0,1\}.
-\]</span></p>
-</section>
-<section id="counting-classifiers" class="slide level2 smaller">
-<h2>Counting classifiers</h2>
-<p>How many such classifiers are there?</p>
-<p>We already know:</p>
-<p><span class="math display">\[
-|\{f : X \to \{0,1\}\}| = 2^{|X|}.
-\]</span></p>
-<p>Here <span class="math inline">\(|X| = 8\)</span>, so:</p>
-<p><span class="math display">\[
-\text{number of classifiers} = 2^8 = 256.
-\]</span></p>
-<p>Even in this tiny universe with 3 binary features, there are 256 different labeling rules.</p>
-<p>Each one says, for each of the 8 feature vectors, whether the label is 0 or 1.</p>
-</section>
-<section id="machine-learning-as-function-finding" class="slide level2 smaller">
-<h2>Machine Learning as function finding</h2>
-<p>In ML:</p>
-<ul>
-<li>There is some <strong>unknown true function</strong> <span class="math inline">\(f : X \to Y\)</span>.
-<ul>
-<li>For each input <span class="math inline">\(x\)</span>, it gives the “correct” output <span class="math inline">\(y\)</span>.</li>
-</ul></li>
-<li>We do <strong>not</strong> know <span class="math inline">\(f\)</span>.</li>
-<li>We get a <strong>dataset</strong> of examples:</li>
-</ul>
-<p><span class="math display">\[
-D = \{(x_1, y_1), \dots, (x_n, y_n)\}
-\]</span></p>
-<p>where each <span class="math inline">\(y_i = f(x_i)\)</span>.</p>
-<ul>
-<li>We choose a function <span class="math inline">\(h\)</span> (our model) that we hope is <strong>close</strong> to <span class="math inline">\(f\)</span>, based only on those sample pairs.</li>
-</ul>
-</section>
-<section id="a-concrete-example" class="slide level2 smaller">
-<h2>A concrete example</h2>
-<p>A volleyball team’s last four matches, with three yes/no features (<span class="math inline">\(X = \{0,1\}^3\)</span>) and the result (<span class="math inline">\(Y = \{0,1\}\)</span>):</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Home game</th>
-<th style="text-align: center;">Won the first set</th>
-<th style="text-align: center;">Star hitter played</th>
-<th style="text-align: center;">Won the match</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-</tr>
-</tbody>
-</table>
-<p>The <strong>true function</strong> <span class="math inline">\(f\)</span> is unknown. We see 4 of the 8 possible inputs.</p>
-<p>&nbsp;</p>
-<p><strong>Next match:</strong> away, they win the first set, and the star hitter is out. Do they win?</p>
-<aside class="notes">
-<blockquote>
-<p><strong>Notes:</strong><br>
-The data can’t say. The input <span class="math inline">\((0,1,0)\)</span> isn’t in the table, so a function that fits the data can label it either way. Of the 16 functions that fit the data (next slide), 8 say win and 8 say lose.<br>
-The last row is the upset: home, won the first set, star played, and still lost.</p>
-</blockquote>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="how-many-functions-fit-the-data" class="slide level2 smaller">
-<h2>How many functions fit the data?</h2>
-<p>Question:</p>
-<blockquote>
-<p>How many different functions <span class="math inline">\(h : X \to \{0,1\}\)</span> agree with these 4 labeled examples?</p>
-</blockquote>
-<ul>
-<li>For the 4 <strong>seen</strong> inputs, <span class="math inline">\(h\)</span> is forced to match the given labels.</li>
-<li>For the other 4 <strong>unseen</strong> inputs, <span class="math inline">\(h\)</span> can choose 0 or 1 freely.</li>
-</ul>
-<p>So there are</p>
-<p><span class="math display">\[
-2^4 = 16
-\]</span></p>
-<p>different functions that fit the data <strong>perfectly</strong>.</p>
-<p>The data does <strong>not</strong> uniquely determine the function, even in this tiny world.</p>
-</section>
-<section id="hypothesis-spaces" class="slide level2 smaller">
-<h2>Hypothesis spaces</h2>
-<p>In general:</p>
-<ul>
-<li>Let input space <span class="math inline">\(X\)</span> be finite of size <span class="math inline">\(|X| = N\)</span>.</li>
-<li>Let label set <span class="math inline">\(Y\)</span> be finite of size <span class="math inline">\(|Y| = m\)</span>.</li>
-</ul>
-<p>The set of <strong>all possible</strong> classifiers is:</p>
-<p><span class="math display">\[
-\{ f : X \to Y \}
-\]</span></p>
-<p>and its size is:</p>
-<p><span class="math display">\[
-|\{f : X \to Y\}| = m^N.
-\]</span></p>
-<p>For binary labels <span class="math inline">\(Y = \{0,1\}\)</span>: <span class="math inline">\(2^N\)</span> possible classifiers.</p>
-<p>This is called the <strong>hypothesis space</strong> if we allow all functions.</p>
-<p>In practice, ML algorithms restrict to a much smaller family.</p>
-</section>
-<section id="how-big-can-this-get" class="slide level2 smaller">
-<h2>How big can this get?</h2>
-<p>Example:</p>
-<ul>
-<li>10 binary features: input space size <span class="math inline">\(|X| = 2^{10} = 1024\)</span>.</li>
-<li>Binary labels: <span class="math inline">\(\text{number of classifiers} = 2^{1024}\)</span>.</li>
-</ul>
-<p>We don’t need to know the exact number; just that it’s unimaginably large.</p>
-<p>Key point:</p>
-<blockquote>
-<p>Even for modest feature spaces, the set of all possible labelings (all functions) is enormous.<br>
-A learning algorithm can’t search all functions — it explores a tiny, structured subset.</p>
-</blockquote>
-</section>
-<section id="big-picture" class="slide level2 smaller">
-<h2>Big picture</h2>
-<p>Today:</p>
-<ul>
-<li>We treated a function as a <strong>set of input–output pairs</strong> with the “every and exactly one” property.</li>
-<li>We learned how to <strong>count</strong> functions between finite sets:
-<ul>
-<li><span class="math inline">\(|X| = n, |Y| = m \Rightarrow m^n\)</span> functions.</li>
-</ul></li>
-<li>We saw that a <strong>classifier</strong> is just a function from feature vectors to labels.</li>
-<li>We saw that even tiny input spaces give rise to <strong>huge</strong> spaces of possible functions.</li>
-</ul>
-<p>Next time:</p>
-<ul>
-<li>We’ll zoom in on the <strong>input space <span class="math inline">\(X\)</span></strong> itself:
-<ul>
-<li>how big it gets as we add more features,</li>
-<li>why most of it is empty in our data,</li>
-<li>and how that leads to the <strong>curse of dimensionality</strong>.</li>
-</ul></li>
-</ul>
 
 
 <script type="ojs-module-contents">
