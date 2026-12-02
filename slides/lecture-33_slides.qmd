@@ -335,23 +335,26 @@ where each $y_i = f(x_i)$.
 
 ## A concrete example {.smaller}
 
-Use the 3-bit feature space:
+A volleyball team's last four matches, with three yes/no features ($X = \{0,1\}^3$) and the result ($Y = \{0,1\}$):
 
-$$
-X = \{0,1\}^3
-$$
+| Home game | Won the first set | Star hitter played | Won the match |
+|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
 
-and labels in $Y = \{0,1\}$.
+The **true function** $f$ is unknown. We see 4 of the 8 possible inputs.
 
-Suppose the **true function** $f$ is unknown, but we see data:
+\ 
 
-- $(0,0,0) \mapsto 0$
-- $(0,0,1) \mapsto 1$
-- $(1,0,0) \mapsto 1$
-- $(1,1,1) \mapsto 0$
+**Next match:** away, they win the first set, and the star hitter is out. Do they win?
 
-That's 4 labeled points out of the 8 possible inputs.
-
+::: notes
+> **Notes:**  
+> The data can't say. The input $(0,1,0)$ isn't in the table, so a function that fits the data can label it either way. Of the 16 functions that fit the data (next slide), 8 say win and 8 say lose.  
+> The last row is the upset: home, won the first set, star played, and still lost.
+:::
 
 ## How many functions fit the data? {.smaller}
 
