@@ -222,7 +222,7 @@ Let $f : X \to Y$.
 
 \ 
 
-The pigeonhole principle in this language: if $|X| > |Y|$, then **no** function $f : X \to Y$ is injective.
+If $|X| > |Y|$, then **no** function $f : X \to Y$ is injective.
 
 ## From algebra to models {.smaller}
 
