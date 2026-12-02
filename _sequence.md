@@ -283,3 +283,4 @@ Then: the pigeonhole sections moved again, from L31 to the start of L32 (Mon Nov
 Then: the single 0ⁿ1ⁿ slide became a four-slide "Pumping Lemma Lite" section at the end of L32 (Counting with a DFA, Two Prefixes One State, Pumping Lemma Lite, Regular or Not?), after the 2025 lecture's birthday problem. Cinda: "we're not going to make it to hashing, but that's ok -- it was just filler."
 
 - **Dec 1, 2026.** Monday (L32) finished pigeonhole. Pumping Lemma Lite moved from the end of L32 to the start of L33, before Feature Spaces.
+- **Dec 1, 2026.** No hashing in 2026W1 (Cinda). L33's hashing section moved to `slides/_unassigned/_stash_hashing.qmd`; L33 is now "Pumping Lemma Lite; Feature Spaces". L34 and L35 are still hashing decks pending a decision.
