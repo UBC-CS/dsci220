@@ -271,7 +271,7 @@
     "href": "slides/lecture-33_slides.html#from-algebra-to-models",
     "title": "Pumping Lemma Lite; Functions and Models",
     "section": "From algebra to models",
-    "text": "From algebra to models\nAlgebra view:\n\nFunction example: \\(f(x) = 2x + 3\\)\nDomain: real numbers \\(x\\)\nCodomain: real numbers \\(y\\)\nYou plug in an \\(x\\), get a \\(y\\).\n\nData science view:\n\nInputs are often feature vectors (multiple values).\nOutputs can be:\n\na class label (spam / not spam),\na number (predicted price),\na probability,\na word, …\n\n\nIt’s still a function: inputs to outputs."
+    "text": "From algebra to models\nIn algebra, \\(f(x) = 2x + 3\\) takes a number to a number.\n \nIn data science, a model takes a feature vector to a label (spam or not), a number (a price), a probability, or a word.\n \nIt’s still a function."
   },
   {
     "objectID": "slides/lecture-33_slides.html#simple-ml-style-function",
