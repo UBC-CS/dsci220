@@ -201,7 +201,7 @@ Four courses, MATH101, STAT201, DSCI220 and DSCI221, each get one of four rooms,
 
 1. Draw an assignment where two courses share a room.
 2. Draw an assignment where every room is used.
-3. Can you draw one that does exactly one of those things?
+3. Can two courses share a room while every room is still used? Can every course have its own room while some room sits empty?
 4. Now there are five courses and four rooms. What changes?
 
 ::: notes
