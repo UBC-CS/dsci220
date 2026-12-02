@@ -281,3 +281,5 @@ Then: the pigeonhole sections moved again, from L31 to the start of L32 (Mon Nov
 
 **2026-11-27.** L30 finished on Wednesday (all of it); L31 (Friday video) recorded in full. Cinda reviewed last year's pigeonhole lecture (2025 `12_wed_php.qmd`, Nov 19) and wants it as Monday's lecture as is: L32 = the Splitting the Data multinomial warm-up, then that lecture (plus the 2026 slide on why DFAs can't do 0ⁿ1ⁿ). She likes the power-set proof warm-up and keeps it. Feature Spaces moved from L32 to the start of L33, now "Feature Spaces; Hashing".
 Then: the single 0ⁿ1ⁿ slide became a four-slide "Pumping Lemma Lite" section at the end of L32 (Counting with a DFA, Two Prefixes One State, Pumping Lemma Lite, Regular or Not?), after the 2025 lecture's birthday problem. Cinda: "we're not going to make it to hashing, but that's ok -- it was just filler."
+
+- **Dec 1, 2026.** Monday (L32) finished pigeonhole. Pumping Lemma Lite moved from the end of L32 to the start of L33, before Feature Spaces.
