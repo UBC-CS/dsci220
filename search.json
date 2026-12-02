@@ -243,7 +243,7 @@
     "href": "slides/lecture-33_slides.html#counting-functions-1",
     "title": "Pumping Lemma Lite; Functions and Models",
     "section": "Counting functions",
-    "text": "Counting functions\nLet \\(|X| = n\\), \\(|Y| = m\\).\nFor each of the \\(n\\) inputs in \\(X\\):\n\nwe choose one of the \\(m\\) possible outputs in \\(Y\\).\n\nChoices are independent, so:\n\\[\n\\#\\{f : X \\to Y\\} = m^n.\n\\]\nSpecial case: if \\(Y = \\{0,1\\}\\), then there are \\(2^n\\) different functions \\(X \\to \\{0,1\\}\\)."
+    "text": "Counting functions\nLet \\(|X| = n\\), \\(|Y| = m\\).\nFor each of the \\(n\\) inputs in \\(X\\):\n\nwe choose one of the \\(m\\) possible outputs in \\(Y\\).\n\nChoices are independent, so:\n\\[\n|\\{f : X \\to Y\\}| = m^n.\n\\]\nSpecial case: if \\(Y = \\{0,1\\}\\), then there are \\(2^n\\) different functions \\(X \\to \\{0,1\\}\\)."
   },
   {
     "objectID": "slides/lecture-33_slides.html#quick-practice",
@@ -292,7 +292,7 @@
     "href": "slides/lecture-33_slides.html#counting-classifiers",
     "title": "Pumping Lemma Lite; Functions and Models",
     "section": "Counting classifiers",
-    "text": "Counting classifiers\nHow many such classifiers are there?\nWe already know:\n\\[\n\\#\\{f : X \\to \\{0,1\\}\\} = 2^{|X|}.\n\\]\nHere \\(|X| = 8\\), so:\n\\[\n\\#\\text{classifiers} = 2^8 = 256.\n\\]\nEven in this tiny universe with 3 binary features, there are 256 different labeling rules.\nEach one says, for each of the 8 feature vectors, whether the label is 0 or 1."
+    "text": "Counting classifiers\nHow many such classifiers are there?\nWe already know:\n\\[\n|\\{f : X \\to \\{0,1\\}\\}| = 2^{|X|}.\n\\]\nHere \\(|X| = 8\\), so:\n\\[\n\\text{number of classifiers} = 2^8 = 256.\n\\]\nEven in this tiny universe with 3 binary features, there are 256 different labeling rules.\nEach one says, for each of the 8 feature vectors, whether the label is 0 or 1."
   },
   {
     "objectID": "slides/lecture-33_slides.html#machine-learning-as-function-finding",
@@ -320,14 +320,14 @@
     "href": "slides/lecture-33_slides.html#hypothesis-spaces",
     "title": "Pumping Lemma Lite; Functions and Models",
     "section": "Hypothesis spaces",
-    "text": "Hypothesis spaces\nIn general:\n\nLet input space \\(X\\) be finite of size \\(|X| = N\\).\nLet label set \\(Y\\) be finite of size \\(|Y| = m\\).\n\nThe set of all possible classifiers is:\n\\[\n\\{ f : X \\to Y \\}\n\\]\nand its size is:\n\\[\n\\#\\{f : X \\to Y\\} = m^N.\n\\]\nFor binary labels \\(Y = \\{0,1\\}\\): \\(2^N\\) possible classifiers.\nThis is called the hypothesis space if we allow all functions.\nIn practice, ML algorithms restrict to a much smaller family."
+    "text": "Hypothesis spaces\nIn general:\n\nLet input space \\(X\\) be finite of size \\(|X| = N\\).\nLet label set \\(Y\\) be finite of size \\(|Y| = m\\).\n\nThe set of all possible classifiers is:\n\\[\n\\{ f : X \\to Y \\}\n\\]\nand its size is:\n\\[\n|\\{f : X \\to Y\\}| = m^N.\n\\]\nFor binary labels \\(Y = \\{0,1\\}\\): \\(2^N\\) possible classifiers.\nThis is called the hypothesis space if we allow all functions.\nIn practice, ML algorithms restrict to a much smaller family."
   },
   {
     "objectID": "slides/lecture-33_slides.html#how-big-can-this-get",
     "href": "slides/lecture-33_slides.html#how-big-can-this-get",
     "title": "Pumping Lemma Lite; Functions and Models",
     "section": "How big can this get?",
-    "text": "How big can this get?\nExample:\n\n10 binary features: input space size \\(|X| = 2^{10} = 1024\\).\nBinary labels: \\(\\#\\text{classifiers} = 2^{1024}\\).\n\nWe don’t need to know the exact number; just that it’s unimaginably large.\nKey point:\n\nEven for modest feature spaces, the set of all possible labelings (all functions) is enormous.\nA learning algorithm can’t search all functions — it explores a tiny, structured subset."
+    "text": "How big can this get?\nExample:\n\n10 binary features: input space size \\(|X| = 2^{10} = 1024\\).\nBinary labels: \\(\\text{number of classifiers} = 2^{1024}\\).\n\nWe don’t need to know the exact number; just that it’s unimaginably large.\nKey point:\n\nEven for modest feature spaces, the set of all possible labelings (all functions) is enormous.\nA learning algorithm can’t search all functions — it explores a tiny, structured subset."
   },
   {
     "objectID": "slides/lecture-33_slides.html#big-picture",
@@ -3655,7 +3655,7 @@
     "href": "slides/lecture-34_slides.html#functions-on-a-huge-x",
     "title": "Feature Spaces",
     "section": "Functions on a huge \\(X\\)",
-    "text": "Functions on a huge \\(X\\)\nRecall:\n\nFor a finite input space \\(X\\) with \\(|X| = N\\) and binary labels: \\[\n\\#\\{f : X \\to \\{0,1\\}\\} = 2^N\n\\]\n\nIf we have labeled data on \\(n\\) distinct inputs:\n\nThe function is fixed on those \\(n\\) points\nFree on the remaining \\(N - n\\) points\nSo the number of functions consistent with the data is: \\[\n2^{N - n}\n\\]\n\nIf \\(N\\) is huge and \\(n \\ll N\\), then \\(N - n \\approx N\\): there are still astronomically many functions that fit the data perfectly."
+    "text": "Functions on a huge \\(X\\)\nRecall:\n\nFor a finite input space \\(X\\) with \\(|X| = N\\) and binary labels: \\[\n|\\{f : X \\to \\{0,1\\}\\}| = 2^N\n\\]\n\nIf we have labeled data on \\(n\\) distinct inputs:\n\nThe function is fixed on those \\(n\\) points\nFree on the remaining \\(N - n\\) points\nSo the number of functions consistent with the data is: \\[\n2^{N - n}\n\\]\n\nIf \\(N\\) is huge and \\(n \\ll N\\), then \\(N - n \\approx N\\): there are still astronomically many functions that fit the data perfectly."
   },
   {
     "objectID": "slides/lecture-34_slides.html#example-20-binary-features",

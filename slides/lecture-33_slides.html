@@ -382,7 +382,7 @@ such that <span class="math inline">\((x, y)\)</span> is in the subset <span cla
 </ul>
 <p>Choices are independent, so:</p>
 <p><span class="math display">\[
-\#\{f : X \to Y\} = m^n.
+|\{f : X \to Y\}| = m^n.
 \]</span></p>
 <p>Special case: if <span class="math inline">\(Y = \{0,1\}\)</span>, then there are <span class="math inline">\(2^n\)</span> different functions <span class="math inline">\(X \to \{0,1\}\)</span>.</p>
 </section>
@@ -515,11 +515,11 @@ f : X \to \{0,1\}.
 <p>How many such classifiers are there?</p>
 <p>We already know:</p>
 <p><span class="math display">\[
-\#\{f : X \to \{0,1\}\} = 2^{|X|}.
+|\{f : X \to \{0,1\}\}| = 2^{|X|}.
 \]</span></p>
 <p>Here <span class="math inline">\(|X| = 8\)</span>, so:</p>
 <p><span class="math display">\[
-\#\text{classifiers} = 2^8 = 256.
+\text{number of classifiers} = 2^8 = 256.
 \]</span></p>
 <p>Even in this tiny universe with 3 binary features, there are 256 different labeling rules.</p>
 <p>Each one says, for each of the 8 feature vectors, whether the label is 0 or 1.</p>
@@ -633,7 +633,7 @@ The last row is the upset: home, won the first set, star played, and still lost.
 \]</span></p>
 <p>and its size is:</p>
 <p><span class="math display">\[
-\#\{f : X \to Y\} = m^N.
+|\{f : X \to Y\}| = m^N.
 \]</span></p>
 <p>For binary labels <span class="math inline">\(Y = \{0,1\}\)</span>: <span class="math inline">\(2^N\)</span> possible classifiers.</p>
 <p>This is called the <strong>hypothesis space</strong> if we allow all functions.</p>
@@ -644,7 +644,7 @@ The last row is the upset: home, won the first set, star played, and still lost.
 <p>Example:</p>
 <ul>
 <li>10 binary features: input space size <span class="math inline">\(|X| = 2^{10} = 1024\)</span>.</li>
-<li>Binary labels: <span class="math inline">\(\#\text{classifiers} = 2^{1024}\)</span>.</li>
+<li>Binary labels: <span class="math inline">\(\text{number of classifiers} = 2^{1024}\)</span>.</li>
 </ul>
 <p>We don’t need to know the exact number; just that it’s unimaginably large.</p>
 <p>Key point:</p>
