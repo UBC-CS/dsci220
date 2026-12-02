@@ -224,6 +224,13 @@ Let $f : X \to Y$.
 
 If $|X| > |Y|$, then **no** function $f : X \to Y$ is injective.
 
+Where have we seen this before?
+
+::: notes
+> **Notes:**  
+> The pigeonhole principle (Monday), restated as a fact about functions: the pigeons are $X$, the boxes are $Y$, and $f$ puts each pigeon in a box.
+:::
+
 ## From algebra to models {.smaller}
 
 Algebra view:
