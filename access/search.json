@@ -264,7 +264,7 @@
     "href": "slides/lecture-33_slides.html#injective-surjective-bijective",
     "title": "Pumping Lemma Lite; Functions and Models",
     "section": "Injective, Surjective, Bijective",
-    "text": "Injective, Surjective, Bijective\nLet \\(f : X \\to Y\\).\n\n\\(f\\) is injective (one-to-one) if \\(x_1 \\ne x_2\\) implies \\(f(x_1) \\ne f(x_2)\\). No two inputs share an output.\n\\(f\\) is surjective (onto) if for every \\(y \\in Y\\) there is an \\(x \\in X\\) with \\(f(x) = y\\). Every output is used.\n\\(f\\) is bijective if it is both. It pairs up \\(X\\) and \\(Y\\) exactly.\n\n \nIf \\(|X| &gt; |Y|\\), then no function \\(f : X \\to Y\\) is injective."
+    "text": "Injective, Surjective, Bijective\nLet \\(f : X \\to Y\\).\n\n\\(f\\) is injective (one-to-one) if \\(x_1 \\ne x_2\\) implies \\(f(x_1) \\ne f(x_2)\\). No two inputs share an output.\n\\(f\\) is surjective (onto) if for every \\(y \\in Y\\) there is an \\(x \\in X\\) with \\(f(x) = y\\). Every output is used.\n\\(f\\) is bijective if it is both. It pairs up \\(X\\) and \\(Y\\) exactly.\n\n \nIf \\(|X| &gt; |Y|\\), then no function \\(f : X \\to Y\\) is injective.\nWhere have we seen this before?\n\n\nNotes:\nThe pigeonhole principle (Monday), restated as a fact about functions: the pigeons are \\(X\\), the boxes are \\(Y\\), and \\(f\\) puts each pigeon in a box."
   },
   {
     "objectID": "slides/lecture-33_slides.html#from-algebra-to-models",
