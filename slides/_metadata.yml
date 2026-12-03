@@ -1,6 +1,7 @@
 title: "{{< var course.title >}}"
 subtitle: "{{< var course.code >}}, {{< var course.term >}}"
 date-format: long
+title-prefix: "DSCI 220"  # literal: shortcodes do not expand in the browser-tab title
 
 format:
   live-revealjs:
