@@ -55,7 +55,7 @@ Where have we seen this before?
 
 ## How to Play {.smaller}
 
-Work in teams of three or four. Each round has four claims. Every claim is either true or false.
+Work in teams of three or four. Each round has four claims, and your team gets a card for each one. Every claim is either true or false.
 
 \
 
@@ -65,7 +65,7 @@ Work in teams of three or four. Each round has four claims. Every claim is eithe
 
 \
 
-Most counterexamples need sets with only one or two elements. Most proofs start from the definitions on the last slide.
+Write your answer on the card, and show it on the document camera. Most counterexamples need sets with only one or two elements. Most proofs start from the definitions on the last slide.
 
 ::: notes
 > **Notes:**
