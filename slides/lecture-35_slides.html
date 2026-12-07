@@ -12,7 +12,7 @@
 <script src="../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <title>DSCI 220 – Birthday Problem</title>
+  <title>DSCI 220 – Prove It or Break It</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -134,10 +134,10 @@
   </style>
   <script type="module" src="../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
   <link href="../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
-<meta property="og:title" content="Birthday Problem – DSCI 220">
+<meta property="og:title" content="Prove It or Break It – DSCI 220">
 <meta property="og:description" content="Lecture 35, DSCI 220, 2026W1">
 <meta property="og:site_name" content="DSCI 220: Discrete Math for Data Science">
-<meta name="twitter:title" content="Birthday Problem – DSCI 220">
+<meta name="twitter:title" content="Prove It or Break It – DSCI 220">
 <meta name="twitter:description" content="Lecture 35, DSCI 220, 2026W1">
 <meta name="twitter:card" content="summary">
 </head>
@@ -146,7 +146,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Birthday Problem</h1>
+  <h1 class="title">Prove It or Break It</h1>
   <p class="subtitle">Lecture 35, DSCI 220, 2026W1</p>
 
 <div class="quarto-title-authors">
@@ -160,82 +160,211 @@
 .tiny { font-size: .8rem; }
 .card { border: 2px solid #ddd; border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
 .center { text-align:center; }
-.rule { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 </style>
 </section>
 <section>
-<section id="hashing" class="title-slide slide level1 center">
-<h1>Hashing</h1>
+<section id="three-words" class="title-slide slide level1 center">
+<h1>Three Words</h1>
 
 </section>
-<section id="hashing-1" class="slide level2" data-background-image="../images/bday2.png" data-background-opacity="0.25" data-background-size="contain" data-background-position="center">
-<h2>Hashing?</h2>
-<p>Place a colorful little dot on your own birthday.</p>
-<p>Interesting questions to ask:</p>
-<ul>
-<li>How do we <em>tally</em> collisions?</li>
-<li>How many collisions do we <em>expect</em>?</li>
-<li>What is the general relationship between
-<ol type="a">
-<li>number of keys (<span class="math inline">\(n\)</span>),</li>
-<li>table size (<span class="math inline">\(m\)</span>), and</li>
-<li>expected # of collisions?</li>
-</ol></li>
-</ul>
+<section id="courses-and-rooms" class="slide level2 activity smaller">
+<h2>Courses and Rooms</h2>
+<p>Four courses, MATH101, STAT201, DSCI220 and DSCI221, each get one of four rooms, 0, 1, 2 and 3. So the assignment is a function <span class="math inline">\(f : \text{Courses} \to \text{Rooms}\)</span>.</p>
+<ol type="1">
+<li>Draw an assignment where two courses share a room.</li>
+<li>Draw an assignment where every room is used.</li>
+<li>Can two courses share a room while every room is still used? Can every course have its own room while some room sits empty?</li>
+<li>Now there are five courses and four rooms. What changes?</li>
+</ol>
+<aside class="notes">
+<blockquote>
+<p><strong>Notes:</strong> 1. Any <span class="math inline">\(f\)</span> that sends two courses to the same room. 2. Every room used: with 4 courses and 4 rooms, each room gets exactly one course. 3. No.&nbsp;With 4 courses and 4 rooms, no shared room means all 4 rooms are used, and all 4 rooms used means no shared room. 4. Some two courses must share a room, by the pigeonhole principle, whatever <span class="math inline">\(f\)</span> is. Every room can still be used.</p>
+</blockquote>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="side-quest-birthdays" class="slide level2">
-<h2>Side Quest – Birthdays</h2>
-<p>What’s the probability no-one in this room has a birthday today?</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>What’s the probability that there are 2 people (or more) with the same birthday?</p>
-<p>&nbsp;</p>
-<p>&nbsp;</p>
-<p>Does this change depending on the number of people in the room?</p>
+<section id="injective-surjective-bijective" class="slide level2 smaller">
+<h2>Injective, Surjective, Bijective</h2>
+<p>Let <span class="math inline">\(f : X \to Y\)</span>.</p>
+<ul>
+<li><span class="math inline">\(f\)</span> is <strong>injective</strong> (one-to-one) if <span class="math inline">\(x_1 \ne x_2\)</span> implies <span class="math inline">\(f(x_1) \ne f(x_2)\)</span>. No two inputs share an output.</li>
+<li><span class="math inline">\(f\)</span> is <strong>surjective</strong> (onto) if for every <span class="math inline">\(y \in Y\)</span> there is an <span class="math inline">\(x \in X\)</span> with <span class="math inline">\(f(x) = y\)</span>. Every output is used.</li>
+<li><span class="math inline">\(f\)</span> is <strong>bijective</strong> if it is both. It pairs up <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> exactly.</li>
+</ul>
+<p><br>
+</p>
+<p>If <span class="math inline">\(|X| &gt; |Y|\)</span>, then <strong>no</strong> function <span class="math inline">\(f : X \to Y\)</span> is injective.</p>
+<p>Where have we seen this before?</p>
+<aside class="notes">
+<blockquote>
+<p><strong>Notes:</strong> The pigeonhole principle, restated as a fact about functions: the pigeons are <span class="math inline">\(X\)</span>, the boxes are <span class="math inline">\(Y\)</span>, and <span class="math inline">\(f\)</span> puts each pigeon in a box.</p>
+</blockquote>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="prove-it-or-break-it" class="title-slide slide level1 center">
+<h1>Prove It or Break It</h1>
+
 </section>
-<section id="expected-value-an-aside" class="slide level2 smaller">
-<h2>Expected Value (an aside)</h2>
-<p>How many pips do we expect to see on a die?</p>
-<p>Definitions that will help us:</p>
-<ul>
-<li><span class="math inline">\(X\)</span>:</li>
-<li><span class="math inline">\(E[X]\)</span>:</li>
-</ul>
-<p>How many pips do we expect to see on 2 dice?</p>
-<div class="columns">
-<div class="column">
-<ul>
-<li><span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span>:</li>
-<li><span class="math inline">\(E[ X + Y ] =\)</span></li>
-</ul>
-</div><div class="column">
-<svg width="380" height="300" viewbox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
-<rect x="10" y="10" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="60" y="10" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="110" y="10" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="160" y="10" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="210" y="10" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="260" y="10" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="310" y="10" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="10" y="50" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="60" y="50" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="110" y="50" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="160" y="50" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="210" y="50" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="260" y="50" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="310" y="50" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="10" y="90" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="60" y="90" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="110" y="90" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="160" y="90" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="210" y="90" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="260" y="90" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="310" y="90" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="10" y="130" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="60" y="130" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="110" y="130" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="160" y="130" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="210" y="130" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="260" y="130" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="310" y="130" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="10" y="170" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="60" y="170" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="110" y="170" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="160" y="170" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="210" y="170" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="260" y="170" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="310" y="170" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="10" y="210" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="60" y="210" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="110" y="210" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="160" y="210" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="210" y="210" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="260" y="210" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="310" y="210" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="10" y="250" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="60" y="250" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="110" y="250" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="160" y="250" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="210" y="250" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="260" y="250" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <rect x="310" y="250" width="50" height="40" fill="white" stroke="black" stroke-width="1"></rect> <line x1="10" y1="50" x2="360" y2="50" stroke="black" stroke-width="3"></line> <line x1="60" y1="10" x2="60" y2="290" stroke="black" stroke-width="3"></line> <text x="85" y="35" font-family="monospace" font-size="14" text-anchor="middle">1</text> <text x="135" y="35" font-family="monospace" font-size="14" text-anchor="middle">2</text> <text x="185" y="35" font-family="monospace" font-size="14" text-anchor="middle">3</text> <text x="235" y="35" font-family="monospace" font-size="14" text-anchor="middle">4</text> <text x="285" y="35" font-family="monospace" font-size="14" text-anchor="middle">5</text> <text x="335" y="35" font-family="monospace" font-size="14" text-anchor="middle">6</text> <text x="35" y="75" font-family="monospace" font-size="14" text-anchor="middle">1</text> <text x="35" y="115" font-family="monospace" font-size="14" text-anchor="middle">2</text> <text x="35" y="155" font-family="monospace" font-size="14" text-anchor="middle">3</text> <text x="35" y="195" font-family="monospace" font-size="14" text-anchor="middle">4</text> <text x="35" y="235" font-family="monospace" font-size="14" text-anchor="middle">5</text> <text x="35" y="275" font-family="monospace" font-size="14" text-anchor="middle">6</text> <text x="85" y="75" font-family="monospace" font-size="14" text-anchor="middle">2</text> <text x="135" y="75" font-family="monospace" font-size="14" text-anchor="middle">3</text> <text x="185" y="75" font-family="monospace" font-size="14" text-anchor="middle">4</text> <text x="235" y="75" font-family="monospace" font-size="14" text-anchor="middle">5</text> <text x="285" y="75" font-family="monospace" font-size="14" text-anchor="middle">6</text> <text x="335" y="75" font-family="monospace" font-size="14" text-anchor="middle">7</text> <text x="85" y="115" font-family="monospace" font-size="14" text-anchor="middle">3</text> <text x="135" y="115" font-family="monospace" font-size="14" text-anchor="middle">4</text> <text x="185" y="115" font-family="monospace" font-size="14" text-anchor="middle">5</text> <text x="235" y="115" font-family="monospace" font-size="14" text-anchor="middle">6</text> <text x="285" y="115" font-family="monospace" font-size="14" text-anchor="middle">7</text> <text x="335" y="115" font-family="monospace" font-size="14" text-anchor="middle">8</text> <text x="85" y="155" font-family="monospace" font-size="14" text-anchor="middle">4</text> <text x="135" y="155" font-family="monospace" font-size="14" text-anchor="middle">5</text> <text x="185" y="155" font-family="monospace" font-size="14" text-anchor="middle">6</text> <text x="235" y="155" font-family="monospace" font-size="14" text-anchor="middle">7</text> <text x="285" y="155" font-family="monospace" font-size="14" text-anchor="middle">8</text> <text x="335" y="155" font-family="monospace" font-size="14" text-anchor="middle">9</text> <text x="85" y="195" font-family="monospace" font-size="14" text-anchor="middle">5</text> <text x="135" y="195" font-family="monospace" font-size="14" text-anchor="middle">6</text> <text x="185" y="195" font-family="monospace" font-size="14" text-anchor="middle">7</text> <text x="235" y="195" font-family="monospace" font-size="14" text-anchor="middle">8</text> <text x="285" y="195" font-family="monospace" font-size="14" text-anchor="middle">9</text> <text x="335" y="195" font-family="monospace" font-size="14" text-anchor="middle">10</text> <text x="85" y="235" font-family="monospace" font-size="14" text-anchor="middle">6</text> <text x="135" y="235" font-family="monospace" font-size="14" text-anchor="middle">7</text> <text x="185" y="235" font-family="monospace" font-size="14" text-anchor="middle">8</text> <text x="235" y="235" font-family="monospace" font-size="14" text-anchor="middle">9</text> <text x="285" y="235" font-family="monospace" font-size="14" text-anchor="middle">10</text> <text x="335" y="235" font-family="monospace" font-size="14" text-anchor="middle">11</text> <text x="85" y="275" font-family="monospace" font-size="14" text-anchor="middle">7</text> <text x="135" y="275" font-family="monospace" font-size="14" text-anchor="middle">8</text> <text x="185" y="275" font-family="monospace" font-size="14" text-anchor="middle">9</text> <text x="235" y="275" font-family="monospace" font-size="14" text-anchor="middle">10</text> <text x="285" y="275" font-family="monospace" font-size="14" text-anchor="middle">11</text> <text x="335" y="275" font-family="monospace" font-size="14" text-anchor="middle">12</text>
-</svg>
-</div></div>
+<section id="how-to-play" class="slide level2 smaller">
+<h2>How to Play</h2>
+<p>Work in teams of three or four. Each round has four claims. Every claim is either true or false.</p>
+<p><br>
+</p>
+<p><strong>Break it (1 point):</strong> the claim is false. Draw a counterexample: tiny sets, with an arrow from each input to its output.</p>
+<p><strong>Prove it (2 points):</strong> the claim is true. Write a short proof. Any team can challenge it, and a team that finds a real hole in the proof takes the points.</p>
+<p><br>
+</p>
+<p>Most counterexamples need sets with only one or two elements. Most proofs start from the definitions on the last slide.</p>
+<aside class="notes">
+<blockquote>
+<p><strong>Notes:</strong> About 7 minutes per round, then teams present at the document camera. Keep score on the board. A “counterexample” to a true claim scores nothing, and neither does a “proof” of a false one.</p>
+</blockquote>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="expected-number-of-collisions" class="slide level2 smaller">
-<h2>Expected Number of Collisions</h2>
-<p>What is expected # of people who share a bday w someone else?</p>
-<p>Definitions that will help us:</p>
-<ul>
-<li><span class="math inline">\(X_{ij}\)</span>:</li>
-<li><span class="math inline">\(E[X_{ij}]\)</span>:</li>
-</ul>
-<p>Sum over all <span class="math inline">\(X_{ij}\)</span> to get the number of shared bdays and its expectation:</p>
-<ul>
-<li><span class="math inline">\(X\)</span>:</li>
-<li><span class="math inline">\(E[X] =\)</span></li>
-</ul>
-<p>Collisions: if we randomly put <span class="math inline">\(k\)</span> items into <span class="math inline">\(m\)</span> bins, we expect ________ pairs to collide.</p>
-<p>Implication:</p>
+<section id="round-1-size-matters" class="slide level2 activity smaller">
+<h2>Round 1: Size Matters</h2>
+<p><span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are finite sets, and <span class="math inline">\(f : A \to B\)</span>.</p>
+<ol type="1">
+<li>If <span class="math inline">\(|A| &gt; |B|\)</span>, then <span class="math inline">\(f\)</span> is not injective.</li>
+<li>If <span class="math inline">\(|A| &lt; |B|\)</span>, then <span class="math inline">\(f\)</span> is not surjective.</li>
+<li>If <span class="math inline">\(|A| = |B|\)</span>, then <span class="math inline">\(f\)</span> is a bijection.</li>
+<li>If <span class="math inline">\(|A| = |B|\)</span> and <span class="math inline">\(f\)</span> is injective, then <span class="math inline">\(f\)</span> is surjective.</li>
+</ol>
+<aside class="notes">
+<blockquote>
+<p><strong>Notes:</strong> 1. True. Pigeonhole: <span class="math inline">\(|A|\)</span> pigeons in <span class="math inline">\(|B|\)</span> boxes, so two inputs share an output. 2. True. The outputs <span class="math inline">\(f(A)\)</span> have at most <span class="math inline">\(|A| &lt; |B|\)</span> elements, so some element of <span class="math inline">\(B\)</span> is never used. 3. False. <span class="math inline">\(A = \{1, 2\}\)</span>, <span class="math inline">\(B = \{a, b\}\)</span>, <span class="math inline">\(f(1) = f(2) = a\)</span>. 4. True. <span class="math inline">\(f\)</span> is injective, so <span class="math inline">\(f(A)\)</span> has <span class="math inline">\(|A| = |B|\)</span> different elements, all in <span class="math inline">\(B\)</span>. So <span class="math inline">\(f(A) = B\)</span>.</p>
+</blockquote>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="hash-function-summary" class="slide level2 smaller">
-<h2>Hash function summary</h2>
-<p>We can only avoid collisions if the size of keyspace is less than equal to the size of our hash table and we have a perfect hash function.</p>
-<p>We can thwart poor performance by randomizing our choice of hash function for each application. Universal Hashing to the rescue!</p>
-<p>We have to deal with collisions: even with only ____ keys we will expect at least one.</p>
-<p>We need a collision resolution strategy…</p>
+<section id="round-2-strings-numbers-classifiers" class="slide level2 activity smaller">
+<h2>Round 2: Strings, Numbers, Classifiers</h2>
+<ol type="1">
+<li>If <span class="math inline">\(f : \mathbb{N}_0 \to \mathbb{N}_0\)</span> is injective, then <span class="math inline">\(f\)</span> is surjective.</li>
+<li>Fix a DFA with <span class="math inline">\(k\)</span> states. The function that sends each binary string to the state the DFA ends in is never injective.</li>
+<li>Rounding to the nearest integer, <span class="math inline">\(\mathbb{R} \to \mathbb{Z}\)</span>, is injective.</li>
+<li>There are <span class="math inline">\(2^8 - 2\)</span> surjective functions from <span class="math inline">\(\{0,1\}^3\)</span> to <span class="math inline">\(\{0,1\}\)</span>.</li>
+</ol>
+<aside class="notes">
+<blockquote>
+<p><strong>Notes:</strong> 1. False. <span class="math inline">\(f(n) = n + 1\)</span> is injective, and nothing maps to 0. Compare Round 1, claim 4: the claim needs finite sets. 2. True. The <span class="math inline">\(k + 1\)</span> strings <span class="math inline">\(\varepsilon, 0, 00, \ldots, 0^k\)</span> go to <span class="math inline">\(k\)</span> states, so two of them end in the same state (pigeonhole). This is the start of the pumping lemma lite. 3. False. <span class="math inline">\(0.1\)</span> and <span class="math inline">\(0.2\)</span> both round to 0. (Rounding is surjective: <span class="math inline">\(n\)</span> rounds to <span class="math inline">\(n\)</span>.) 4. True. There are 8 inputs with 2 choices each, so <span class="math inline">\(2^8 = 256\)</span> functions. The only ones that are not surjective are the two constant functions, all 0 and all 1. So <span class="math inline">\(256 - 2 = 254\)</span>.</p>
+</blockquote>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="composition" class="slide level2 smaller">
+<h2>Composition</h2>
+<p>Let <span class="math inline">\(f : A \to B\)</span> and <span class="math inline">\(g : B \to C\)</span>. The <strong>composition</strong> <span class="math inline">\(g \circ f : A \to C\)</span> applies <span class="math inline">\(f\)</span> first, then <span class="math inline">\(g\)</span>:</p>
+<p><span class="math display">\[
+(g \circ f)(a) = g(f(a))
+\]</span></p>
+<p><br>
+</p>
+<p><span class="math display">\[
+A \xrightarrow{\ f\ } B \xrightarrow{\ g\ } C
+\]</span></p>
+<p><br>
+</p>
+<p>In pandas: <code>df['x'].map(f).map(g)</code> computes <span class="math inline">\(g \circ f\)</span> on every row.</p>
+<aside class="notes">
+<blockquote>
+<p><strong>Notes:</strong> A counterexample for a composition claim is a picture with three columns of dots, <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span>, and arrows for <span class="math inline">\(f\)</span> and for <span class="math inline">\(g\)</span>.</p>
+</blockquote>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="round-3-composition" class="slide level2 activity smaller">
+<h2>Round 3: Composition</h2>
+<p><span class="math inline">\(f : A \to B\)</span> and <span class="math inline">\(g : B \to C\)</span>.</p>
+<ol type="1">
+<li>If <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are injective, then <span class="math inline">\(g \circ f\)</span> is injective.</li>
+<li>If <span class="math inline">\(g \circ f\)</span> is injective, then <span class="math inline">\(g\)</span> is injective.</li>
+<li>If <span class="math inline">\(g \circ f\)</span> is injective, then <span class="math inline">\(f\)</span> is injective.</li>
+<li>If <span class="math inline">\(g \circ f\)</span> is surjective, then <span class="math inline">\(f\)</span> is surjective.</li>
+</ol>
+<p><br>
+</p>
+<p><strong>Bonus:</strong> If <span class="math inline">\(g \circ f\)</span> is surjective, then <span class="math inline">\(g\)</span> is surjective.</p>
+<aside class="notes">
+<blockquote>
+<p><strong>Notes:</strong> 1. True. Suppose <span class="math inline">\(g(f(a_1)) = g(f(a_2))\)</span>. <span class="math inline">\(g\)</span> is injective, so <span class="math inline">\(f(a_1) = f(a_2)\)</span>. <span class="math inline">\(f\)</span> is injective, so <span class="math inline">\(a_1 = a_2\)</span>. 2. False. <span class="math inline">\(A = \{1\}\)</span>, <span class="math inline">\(B = \{x, y\}\)</span>, <span class="math inline">\(C = \{c\}\)</span>, <span class="math inline">\(f(1) = x\)</span>, <span class="math inline">\(g(x) = g(y) = c\)</span>. <span class="math inline">\(g \circ f\)</span> has one input, so it is injective; <span class="math inline">\(g\)</span> is not. 3. True. Suppose <span class="math inline">\(f(a_1) = f(a_2)\)</span>. Apply <span class="math inline">\(g\)</span>: <span class="math inline">\(g(f(a_1)) = g(f(a_2))\)</span>. <span class="math inline">\(g \circ f\)</span> is injective, so <span class="math inline">\(a_1 = a_2\)</span>. 4. False. The same picture as claim 2: <span class="math inline">\(g \circ f\)</span> hits <span class="math inline">\(c\)</span>, which is all of <span class="math inline">\(C\)</span>, but nothing maps to <span class="math inline">\(y\)</span>. Bonus: True. Take any <span class="math inline">\(c \in C\)</span>. Some <span class="math inline">\(a\)</span> has <span class="math inline">\(g(f(a)) = c\)</span>, so <span class="math inline">\(b = f(a)\)</span> has <span class="math inline">\(g(b) = c\)</span>.</p>
+</blockquote>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="thats-dsci-220" class="slide level2 smaller">
+<h2>That’s DSCI 220</h2>
+<p><strong>Final exam:</strong> self-scheduled in the CBTF, December 16–19. It covers the whole course.</p>
+<p><strong>Practice:</strong> the final practice set is on PrairieLearn now.</p>
+<p><br>
+</p>
+<p>Thank you for a great term.</p>
 
 
 <script type="ojs-module-contents">
