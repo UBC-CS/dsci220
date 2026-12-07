@@ -72,7 +72,7 @@ Most counterexamples need sets with only one or two elements. Most proofs start 
 > About 7 minutes per round, then teams present at the document camera. Keep score on the board. A "counterexample" to a true claim scores nothing, and neither does a "proof" of a false one.
 :::
 
-## Round 1: Size Matters {.activity .smaller}
+## Round 1: Finite Sets {.activity .smaller}
 
 $A$ and $B$ are finite sets, and $f : A \to B$.
 
