@@ -141,11 +141,11 @@
     "text": "How to Play\nWork in teams of three or four. Each round has four claims. Every claim is either true or false.\n\n\nBreak it (1 point): the claim is false. Draw a counterexample: tiny sets, with an arrow from each input to its output.\nProve it (2 points): the claim is true. Write a short proof. Any team can challenge it, and a team that finds a real hole in the proof takes the points.\n\n\nMost counterexamples need sets with only one or two elements. Most proofs start from the definitions on the last slide.\n\n\nNotes: About 7 minutes per round, then teams present at the document camera. Keep score on the board. A “counterexample” to a true claim scores nothing, and neither does a “proof” of a false one."
   },
   {
-    "objectID": "slides/lecture-35_slides.html#round-1-size-matters",
-    "href": "slides/lecture-35_slides.html#round-1-size-matters",
+    "objectID": "slides/lecture-35_slides.html#round-1-finite-sets",
+    "href": "slides/lecture-35_slides.html#round-1-finite-sets",
     "title": "Prove It or Break It",
-    "section": "Round 1: Size Matters",
-    "text": "Round 1: Size Matters\n\\(A\\) and \\(B\\) are finite sets, and \\(f : A \\to B\\).\n\nIf \\(|A| &gt; |B|\\), then \\(f\\) is not injective.\nIf \\(|A| &lt; |B|\\), then \\(f\\) is not surjective.\nIf \\(|A| = |B|\\), then \\(f\\) is a bijection.\nIf \\(|A| = |B|\\) and \\(f\\) is injective, then \\(f\\) is surjective.\n\n\n\nNotes: 1. True. Pigeonhole: \\(|A|\\) pigeons in \\(|B|\\) boxes, so two inputs share an output. 2. True. The outputs \\(f(A)\\) have at most \\(|A| &lt; |B|\\) elements, so some element of \\(B\\) is never used. 3. False. \\(A = \\{1, 2\\}\\), \\(B = \\{a, b\\}\\), \\(f(1) = f(2) = a\\). 4. True. \\(f\\) is injective, so \\(f(A)\\) has \\(|A| = |B|\\) different elements, all in \\(B\\). So \\(f(A) = B\\)."
+    "section": "Round 1: Finite Sets",
+    "text": "Round 1: Finite Sets\n\\(A\\) and \\(B\\) are finite sets, and \\(f : A \\to B\\).\n\nIf \\(|A| &gt; |B|\\), then \\(f\\) is not injective.\nIf \\(|A| &lt; |B|\\), then \\(f\\) is not surjective.\nIf \\(|A| = |B|\\), then \\(f\\) is a bijection.\nIf \\(|A| = |B|\\) and \\(f\\) is injective, then \\(f\\) is surjective.\n\n\n\nNotes: 1. True. Pigeonhole: \\(|A|\\) pigeons in \\(|B|\\) boxes, so two inputs share an output. 2. True. The outputs \\(f(A)\\) have at most \\(|A| &lt; |B|\\) elements, so some element of \\(B\\) is never used. 3. False. \\(A = \\{1, 2\\}\\), \\(B = \\{a, b\\}\\), \\(f(1) = f(2) = a\\). 4. True. \\(f\\) is injective, so \\(f(A)\\) has \\(|A| = |B|\\) different elements, all in \\(B\\). So \\(f(A) = B\\)."
   },
   {
     "objectID": "slides/lecture-35_slides.html#round-2-strings-numbers-classifiers",
