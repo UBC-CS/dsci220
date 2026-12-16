@@ -172,6 +172,10 @@ entirely propositional. Two new questions written for it: `wff-structure` and
       outfits (product rule, L29), playlists (P(n, k), L30), committees
       (C(n, k), L30). The question folder is still there and checks over 1,000
       variants.
+- [ ] **Split `prove-or-break` into two questions** once functions get more
+      than the last day of class: the counterexample part (claims vs. diagrams
+      D1–D4) and the fill-in proof. Kept as one [10,4] question on the 2026W1
+      final so content from the last class day did not carry too much weight.
 
 ## From the TA meeting, 2026-09-11 (Perrie and Noah; Marko away)
 
