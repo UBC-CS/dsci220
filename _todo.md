@@ -161,6 +161,17 @@ entirely propositional. Two new questions written for it: `wff-structure` and
 - [ ] **Grouping.** Forming groups of exactly six cost time and did not really
       work. Groups of 4-6 all solve, so hand one envelope per block of adjacent
       seats and deal one card per person present. See the lecture-1 lesson plan.
+- [ ] **Counting on data frames: teach it, then assess it.** The 2026W1 final
+      had a synthesis question, `questions/2026W1/final/how-many-rows`, that was
+      cut the day before the exam: two of its four parts used a
+      `merge(how="cross")` and a seaborn corner `pairplot`, and neither was ever
+      taught. Melt was taught (L29–L30 warm-up, product rule). For next year,
+      either teach the cross join (it *is* the Cartesian product, and the product
+      rule counts its rows) and "how many scatter plots" (C(m, 2)) in the
+      counting lectures, or rewrite the question around what is taught: melt,
+      outfits (product rule, L29), playlists (P(n, k), L30), committees
+      (C(n, k), L30). The question folder is still there and checks over 1,000
+      variants.
 
 ## From the TA meeting, 2026-09-11 (Perrie and Noah; Marko away)
 
