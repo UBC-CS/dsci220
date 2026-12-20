@@ -176,6 +176,15 @@ entirely propositional. Two new questions written for it: `wff-structure` and
       than the last day of class: the counterexample part (claims vs. diagrams
       D1–D4) and the fill-in proof. Kept as one [10,4] question on the 2026W1
       final so content from the last class day did not carry too much weight.
+- [ ] **Replace or rework `regexdfa/Regex_to_DFA--Level02`.** Cinda, after
+      grading the 2026W1 final: too convoluted, and poor value for the time.
+      Students fill in every edge label of a drawn DFA, and `grade()` rebuilds
+      the DFA and checks that it is equivalent to the regex, so the score is 1 or
+      0. It was fine on this final (89%, median 5.4 min, against 69% and 5.5 min on
+      EX5), but one slip costs the whole question. Options: a smaller machine;
+      a question that gives most of the machine and asks for a few labels; or
+      partial credit that compares each label with the key (which can mark down
+      a correct but different machine, so look at the variants first).
 
 ## From the TA meeting, 2026-09-11 (Perrie and Noah; Marko away)
 
