@@ -235,6 +235,12 @@ entirely propositional. Two new questions written for it: `wff-structure` and
 
 ## Question bank
 
+- [ ] **Fix `sets/Powerset--Level02` — not until 2026W1 marks are submitted.**
+      Cinda, 2026-12-20, while handling issues: the feedback isn't good, and some
+      wrong answers are marked "invalid" when they should be graded and lose
+      points. Leave the question untouched until term marks are in, so nothing
+      regrades.
+
 ## 🌳 A real parse-tree question — for practice and the examlet
 
 Noted 2026-09-13. **Nothing in the course assesses parse trees.** Lecture 3 draws
