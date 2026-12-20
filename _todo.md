@@ -73,6 +73,25 @@ They differ only in which pair they draw from the 73 in
       "tedious" means. Sixteen inputs is less punishing when they are not all
       staked on the last one.
 
+      **Update 2026-12-20, from grading the 2026W1 final** (`Equivalence_Proof--Level00`,
+      which already grades per line). Two more problems:
+
+      5. **DM and DNEG disagree about double negation.** `checkDM`
+         (`serverFilesCourse/equivalence.py:317`) calls `removeDoubleNegation`
+         on both sides, so a DM line may silently drop a ~~. `checkDNEG` accepts
+         only one ~~X ≡ X per line. One student went ~(~b ^ ~a) → (~~b v ~~a)
+         by DM, then (b v a) by DNEG, and lost the DNEG line because it removed
+         two double negations. Going straight to (b v a) by DM would have been
+         marked correct. Another student's DM line ~(~r v ~q) → (r ^ q) was
+         accepted for the same reason. Pick one rule: either DM stops absorbing
+         DNEG, or DNEG may remove several ~~ in one line.
+      6. **One invalid line costs half the question.** Any invalid line drops
+         the score to 10% per valid line, capped at 50%, even when the proof
+         reaches the target. A student who compressed
+         (q^r)^(q^p) → q^(r^p) into one line labelled DIST (really ASS, COM
+         and I) got 50% for an otherwise complete proof. Consider a fixed
+         deduction per invalid line when the proof is finished.
+
 - [ ] **All three declare `"topic": "Module 02"`**, which is not in
       `infoCourse.json` (it lists `module-1`…`module-9`). The sync tolerated it,
       but they are the only questions in the repo with an undeclared topic.
