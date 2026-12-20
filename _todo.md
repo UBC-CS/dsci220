@@ -240,6 +240,9 @@ entirely propositional. Two new questions written for it: `wff-structure` and
       wrong answers are marked "invalid" when they should be graded and lose
       points. Leave the question untouched until term marks are in, so nothing
       regrades.
+- [ ] **`regexdfa/Regex_NFA_Equivalent--Level02`: the inset images are
+      unreadable.** Cinda, 2026-12-20: when the question loads, the small
+      machine diagrams in the options render at too low a resolution to read.
 
 ## 🌳 A real parse-tree question — for practice and the examlet
 
