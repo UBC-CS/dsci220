@@ -73,7 +73,7 @@ They differ only in which pair they draw from the 73 in
       "tedious" means. Sixteen inputs is less punishing when they are not all
       staked on the last one.
 
-      **Update 2026-12-20, from grading the 2026W1 final** (`Equivalence_Proof--Level00`,
+      **Update 2026-12-20, from student issues at the end of 2026W1** (`Equivalence_Proof--Level00`,
       which already grades per line). Two more problems:
 
       5. **DM and DNEG disagree about double negation.** `checkDM`
